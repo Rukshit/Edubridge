@@ -1,0 +1,46 @@
+export const SAMPLE_TEACHERS = [
+  {
+    id: 'tch-201',
+    name: 'Dr. Sarah Jenkins',
+    title: 'Associate Professor & Academic Mentor',
+    department: 'Computer Science & Engineering',
+    email: 'sarah.jenkins@university.demo',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    initials: 'SJ',
+    languages: ['English', 'Spanish'],
+    assignedMenteesCount: 28,
+    activeClassesCount: 3,
+    coursesTaught: ['CS301 Distributed Systems', 'CS402 Cloud Computing Arch'],
+    officeHours: 'Mon, Wed 14:00 - 16:00 (Room CS-304)',
+  },
+  {
+    id: 'tch-202',
+    name: 'Prof. Robert Vance',
+    title: 'Head of Department & Professor',
+    department: 'Computer Science & Engineering',
+    email: 'robert.vance@university.demo',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+    initials: 'RV',
+    languages: ['English', 'French'],
+    assignedMenteesCount: 15,
+    activeClassesCount: 2,
+    coursesTaught: ['CS304 Database Management Systems'],
+    officeHours: 'Tue, Thu 10:00 - 12:00 (Room HOD-01)',
+  },
+  {
+    id: 'tch-203',
+    name: 'Dr. Anita Roy',
+    title: 'Assistant Professor',
+    department: 'Mathematics & Computing',
+    email: 'anita.roy@university.demo',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
+    initials: 'AR',
+    languages: ['English', 'Hindi', 'Bengali'],
+    assignedMenteesCount: 22,
+    activeClassesCount: 4,
+    coursesTaught: ['MATH302 Applied Linear Algebra', 'MATH201 Discrete Structures'],
+    officeHours: 'Fri 11:00 - 13:00 (Room M-12)',
+  }
+];
+
+export const CURRENT_TEACHER = SAMPLE_TEACHERS[0];
