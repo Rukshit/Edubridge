@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
+import React, { useState, useEffect } from 'react';
 import { Badge } from '../ui/Badge';
 import {
   Globe,
@@ -9,18 +8,47 @@ import {
   CheckCheck,
   Sparkles,
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../lib/translationService';
+import { updateRoomMessageTranslation } from '../../lib/communicationStore';
 
-export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
+export function MessageList({ messages = [], activeLanguageCode = 'en', studentId = 'std-101' }) {
   const { t, currentLanguage } = useLanguage();
   const targetLang = activeLanguageCode || currentLanguage?.code || 'en';
-  // State to track which messages have translation toggled on/off
-  // By default, if the message was sent in a different language than activeLanguageCode, show translation
+
+  // Track manual toggle state for each message: true = show translation, false = show original
   const [translatedState, setTranslatedState] = useState({});
+  const [dynamicTranslations, setDynamicTranslations] = useState({});
+
+  // Dynamic on-the-fly translation effect if a message lacks targetLang translation
+  useEffect(() => {
+    messages.forEach(async (msg) => {
+      const isOriginal = msg.originalLanguage === targetLang;
+      if (isOriginal) return;
+
+      const hasPrecomputed = msg.translations && msg.translations[targetLang];
+      if (hasPrecomputed) return;
+
+      // Check if already in progress or completed locally
+      const key = `${msg.id}_${targetLang}`;
+      if (dynamicTranslations[key]) return;
+
+      try {
+        const trans = await translateText(msg.originalText, msg.originalLanguage, targetLang);
+        if (trans && trans !== msg.originalText) {
+          setDynamicTranslations((prev) => ({ ...prev, [key]: trans }));
+          updateRoomMessageTranslation(studentId, msg.id, targetLang, trans);
+        }
+      } catch (e) {
+        console.warn('[MessageList] Dynamic translation failed for', msg.id, e);
+      }
+    });
+  }, [messages, targetLang, studentId]);
 
   const toggleTranslation = (id) => {
     setTranslatedState((prev) => ({
       ...prev,
-      [id]: !prev[id],
+      [id]: prev[id] !== undefined ? !prev[id] : false,
     }));
   };
 
@@ -34,17 +62,22 @@ export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
   return (
     <div className="space-y-4 p-4">
       {messages.map((msg) => {
-        const isOriginalLanguage = msg.originalLanguage === activeLanguageCode;
-        // Check if user toggled or by default translate if different
+        const isOriginalLanguage = msg.originalLanguage === targetLang;
+        const dynKey = `${msg.id}_${targetLang}`;
+
+        const translatedText =
+          (msg.translations && msg.translations[targetLang]) ||
+          dynamicTranslations[dynKey] ||
+          null;
+
+        // Default: show translation if language is different and translation is available
         const showTranslation =
           translatedState[msg.id] !== undefined
             ? translatedState[msg.id]
-            : !isOriginalLanguage;
+            : (!isOriginalLanguage && !!translatedText);
 
-        const translatedText =
-          msg.translations && msg.translations[targetLang]
-            ? msg.translations[targetLang]
-            : (t(msg.originalText) !== msg.originalText ? t(msg.originalText) : msg.originalText);
+        const displayedContent =
+          showTranslation && translatedText ? translatedText : msg.originalText;
 
         const roleStyle =
           msg.senderRole === 'Teacher'
@@ -62,7 +95,7 @@ export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
-                  {msg.senderName
+                  {String(msg.senderName || 'User')
                     .split(' ')
                     .map((n) => n[0])
                     .slice(0, 2)
@@ -72,77 +105,74 @@ export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
                   {msg.senderName}
                 </span>
                 <Badge variant={getRoleBadgeVariant(msg.senderRole)} size="sm">
-                  {msg.senderRole}
+                  {t(msg.senderRole)}
                 </Badge>
               </div>
 
               <div className="flex items-center gap-3 text-[11px] text-slate-400 font-mono">
-                <span>{msg.timestamp}</span>
+                <span>{msg.timestamp || 'Just now'}</span>
                 <span className="flex items-center gap-1 bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded text-[10px]">
                   <Globe className="w-3 h-3 text-slate-400" />
-                  Lang: {msg.originalLanguage.toUpperCase()}
+                  Lang: {(msg.originalLanguage || 'EN').toUpperCase()}
                 </span>
               </div>
             </div>
 
             {/* Message Body */}
-            <div className="text-xs text-slate-800 leading-relaxed font-normal">
-              {showTranslation ? (
-                <div className="space-y-1.5">
-                  <div className="text-slate-900 font-medium">
-                    {translatedText}
-                  </div>
-                  <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-500 italic">
-                    <span className="font-semibold not-italic text-slate-600 block text-[10px] uppercase font-mono mb-0.5">
-                      Original Text ({msg.originalLanguage.toUpperCase()}):
-                    </span>
-                    "{msg.originalText}"
-                  </div>
-                </div>
-              ) : (
-                <div>{msg.originalText}</div>
-              )}
+            <div className="text-xs text-slate-800 leading-relaxed font-sans whitespace-pre-wrap">
+              {displayedContent}
             </div>
+
+            {/* Translated Note & Toggle */}
+            {!isOriginalLanguage && (
+              <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                <div className="flex items-center gap-1.5 text-blue-700 font-mono text-[10px]">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                  <span>
+                    {showTranslation && translatedText
+                      ? `${t('Translated to')} ${targetLang.toUpperCase()}`
+                      : `${t('Original')} (${(msg.originalLanguage || 'EN').toUpperCase()})`}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => toggleTranslation(msg.id)}
+                  className="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <Languages className="w-3 h-3" />
+                  {showTranslation && translatedText
+                    ? t('Show Original')
+                    : `${t('Translate to')} ${targetLang.toUpperCase()}`}
+                </button>
+              </div>
+            )}
 
             {/* Attachment preview if present */}
             {msg.hasAttachment && (
-              <div className="mt-3 p-2.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs max-w-sm">
+              <div className="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2 truncate">
-                  <FileText className="w-4 h-4 text-rose-500 shrink-0" />
-                  <span className="font-medium text-slate-700 truncate">
-                    {msg.attachmentName || 'Academic_Document.pdf'}
+                  <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium text-slate-800 truncate">
+                    {msg.attachmentName || 'Academic_Milestone_Report.pdf'}
                   </span>
                 </div>
                 <button
                   type="button"
-                  onClick={() => alert(`Simulated download of ${msg.attachmentName || 'document'}`)}
-                  className="text-slate-400 hover:text-blue-600 p-1 rounded hover:bg-slate-50 transition-colors"
-                  title="Download simulated attachment"
+                  className="p-1 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-colors"
+                  title="Download File"
                 >
                   <Download className="w-4 h-4" />
                 </button>
               </div>
             )}
 
-            {/* Translation and delivery footer */}
-            <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-              <div className="flex items-center gap-2">
-                {msg.translations && (
-                  <button
-                    type="button"
-                    onClick={() => toggleTranslation(msg.id)}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-blue-600 hover:text-blue-800 font-semibold cursor-pointer"
-                  >
-                    <Languages className="w-3 h-3" />
-                    {showTranslation ? 'Hide Translation' : `Translate to ${activeLanguageCode.toUpperCase()}`}
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                <CheckCheck className="w-3.5 h-3.5 text-blue-500" />
-                <span>Simulated Delivery</span>
-              </div>
+            {/* Footer read receipt */}
+            <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-slate-400 font-mono">
+              <CheckCheck className="w-3 h-3 text-blue-500" />
+              <span>{t('Visible to All 4 Members')} • 1 Week Retention</span>
             </div>
           </div>
         );

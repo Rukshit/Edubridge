@@ -5,18 +5,21 @@ import {
   Paperclip,
   Languages,
   Sparkles,
-  Smile,
   X,
   FileCheck,
 } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { detectLanguage, generateAllTranslations } from '../../lib/translationService';
 
 export function MessageComposer({ onSendMessage, defaultText = '' }) {
   const [text, setText] = useState(defaultText);
+  const [isTranslating, setIsTranslating] = useState(false);
   const [selectedAttachment, setSelectedAttachment] = useState(null);
   const { currentRole } = useRole();
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
+
+  const detectedLangCode = detectLanguage(text) || currentLanguage.code;
 
   const quickPrompts = [
     'Confirm attendance for tri-party meeting',
@@ -25,24 +28,33 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
     'Request course syllabus clarification',
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!text.trim() && !selectedAttachment) return;
+    const trimmed = text.trim();
+    if (!trimmed && !selectedAttachment) return;
+
+    setIsTranslating(true);
+    const sourceLang = detectLanguage(trimmed) || currentLanguage.code;
+
+    // Pre-generate translations across all supported languages
+    let preTranslations = {};
+    try {
+      preTranslations = await generateAllTranslations(trimmed, sourceLang);
+    } catch (err) {
+      console.warn('[MessageComposer] Translation pre-generation fallback:', err);
+      preTranslations = { [sourceLang]: trimmed };
+    }
 
     const newMessage = {
       id: `msg-${Date.now()}`,
-      senderId: currentRole.user.id || 'usr-active',
-      senderName: currentRole.name,
-      senderRole: currentRole.label.split('/')[0].trim(),
+      senderId: currentRole?.user?.id || 'usr-active',
+      senderName: currentRole?.name || 'Active Member',
+      senderRole: (currentRole?.label || 'Member').split('/')[0].trim(),
       timestamp: 'Just now',
-      originalLanguage: currentLanguage.code,
-      originalText: text.trim(),
-      translations: {
-        en: text.trim(),
-        es: `[Traducción automática] ${text.trim()}`,
-        hi: `[स्वचालित अनुवाद] ${text.trim()}`,
-        fr: `[Traduction simulée] ${text.trim()}`,
-      },
+      createdAt: new Date().toISOString(),
+      originalLanguage: sourceLang,
+      originalText: trimmed,
+      translations: preTranslations,
       hasAttachment: !!selectedAttachment,
       attachmentName: selectedAttachment ? selectedAttachment.name : undefined,
     };
@@ -50,12 +62,13 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
     onSendMessage(newMessage);
     setText('');
     setSelectedAttachment(null);
+    setIsTranslating(false);
   };
 
   const handleSimulateAttachment = () => {
     setSelectedAttachment({
-      name: 'Lab_Report_Verification.pdf',
-      size: '1.4 MB',
+      name: 'Academic_Verification_Doc.pdf',
+      size: '1.2 MB',
     });
   };
 
@@ -64,7 +77,7 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
       {/* Quick Prompts */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 no-scrollbar">
         <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold shrink-0 flex items-center gap-1">
-          <Sparkles className="w-3 h-3 text-blue-500" /> Prompts:
+          <Sparkles className="w-3 h-3 text-blue-500" /> {t('Prompts:')}
         </span>
         {quickPrompts.map((prompt, i) => (
           <button
@@ -73,12 +86,12 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
             onClick={() => setText(prompt)}
             className="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 shrink-0 transition-colors cursor-pointer"
           >
-            {prompt}
+            {t(prompt)}
           </button>
         ))}
       </div>
 
-      {/* Attachment badge preview if selected */}
+      {/* Attachment badge preview */}
       {selectedAttachment && (
         <div className="mb-2 p-2 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-between text-xs text-blue-900">
           <div className="flex items-center gap-2">
@@ -112,7 +125,7 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
                 handleSubmit(e);
               }
             }}
-            placeholder={`Type a message as ${currentRole.name} (${currentRole.label})... Press Enter to send.`}
+            placeholder={`Type a message as ${currentRole?.name || 'User'} (${currentRole?.label || 'Member'})... Press Enter to send.`}
             className="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 text-slate-900 placeholder:text-slate-400 transition-all resize-none"
           />
         </div>
@@ -126,18 +139,18 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
               title="Attach document simulator"
             >
               <Paperclip className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px]">Attach</span>
+              <span className="hidden sm:inline text-[11px]">{t('Attach')}</span>
             </button>
 
-            <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono text-slate-500 flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
               <Languages className="w-3 h-3 text-blue-500" />
-              Source Lang: {currentLanguage.name}
+              {t('Source Lang:')} <strong className="uppercase">{detectedLangCode}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-[10px] text-slate-400 hidden md:inline">
-              Instant local state append
+              {t('Stored for 1 week • Shared with 4 members')}
             </span>
             <Button
               type="submit"
@@ -145,9 +158,10 @@ export function MessageComposer({ onSendMessage, defaultText = '' }) {
               size="sm"
               icon={Send}
               iconPosition="right"
-              disabled={!text.trim() && !selectedAttachment}
+              loading={isTranslating}
+              disabled={(!text.trim() && !selectedAttachment) || isTranslating}
             >
-              Send Message
+              {isTranslating ? t('Translating...') : t('Send Message')}
             </Button>
           </div>
         </div>

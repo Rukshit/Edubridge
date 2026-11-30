@@ -22,6 +22,7 @@ import { AcademicContextSidebar } from '../../components/communication/AcademicC
 import { ContextualGuidePanel } from '../../components/communication/ContextualGuidePanel';
 import { SAMPLE_STUDENTS } from '../../data/sampleStudents';
 import { SAMPLE_ROOM_CONVERSATIONS } from '../../data/sampleChats';
+import { getRoomMessages, addRoomMessage } from '../../lib/communicationStore';
 import { useLanguage } from '../../context/LanguageContext';
 import { useRole } from '../../context/RoleContext';
 import { useAuth } from '../../context/AuthContext';
@@ -48,18 +49,42 @@ export function CommunicationRoomPage() {
         }
       : rawStudent;
 
-  const defaultRoomData =
-    SAMPLE_ROOM_CONVERSATIONS[student.id] || SAMPLE_ROOM_CONVERSATIONS['std-101'];
+  const [messages, setMessages] = useState(() => getRoomMessages(student.id));
 
-  // Local state for conversation messages
-  const [messages, setMessages] = useState(defaultRoomData.messages || []);
+  // Sync messages across all 4 roles (Student, Teacher, Parent, Admin) & tabs with 1 week retention
+  useEffect(() => {
+    setMessages(getRoomMessages(student.id));
+
+    const handleSync = (e) => {
+      if (!e.detail || e.detail.studentId === student.id) {
+        setMessages(getRoomMessages(student.id));
+      }
+    };
+
+    const handleStorage = (e) => {
+      if (e.key === `edubridge_room_messages_${student.id}`) {
+        setMessages(getRoomMessages(student.id));
+      }
+    };
+
+    window.addEventListener('edubridge_new_message', handleSync);
+    window.addEventListener('edubridge_update_message', handleSync);
+    window.addEventListener('storage', handleStorage);
+
+    return () => {
+      window.removeEventListener('edubridge_new_message', handleSync);
+      window.removeEventListener('edubridge_update_message', handleSync);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, [student.id]);
   const [activeRightTab, setActiveRightTab] = useState('academic'); // 'academic' | 'guide'
   const [roomInfoModalOpen, setRoomInfoModalOpen] = useState(false);
   const [scheduleMeetingModalOpen, setScheduleMeetingModalOpen] = useState(false);
 
   // Handle new message from composer
   const handleSendMessage = (newMsg) => {
-    setMessages((prev) => [...prev, newMsg]);
+    addRoomMessage(student.id, newMsg);
+    setMessages(getRoomMessages(student.id));
   };
 
   return (
@@ -169,6 +194,7 @@ export function CommunicationRoomPage() {
               <MessageList
                 messages={messages}
                 activeLanguageCode={currentLanguage.code}
+                studentId={student.id}
               />
             </div>
 

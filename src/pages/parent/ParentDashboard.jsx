@@ -30,6 +30,7 @@ import { SAMPLE_ASSIGNMENTS } from '../../data/sampleAssignments';
 import { SAMPLE_NOTICES } from '../../data/sampleNotices';
 import { SAMPLE_MEETINGS } from '../../data/sampleMeetings';
 import { SAMPLE_ROOM_CONVERSATIONS } from '../../data/sampleChats';
+import { getRoomMessages } from '../../lib/communicationStore';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { parentStudentService } from '../../lib/supabaseClient';
@@ -230,20 +231,32 @@ export function ParentDashboard() {
               </CardTitle>
             </CardHeader>
             <div className="p-4 space-y-3">
-              <div className="p-3.5 rounded-xl bg-purple-50/40 border border-purple-100 text-xs space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="font-bold text-slate-800">
-                    {t("Dr. Sarah Jenkins (Advisor)")}
-                  </span>
-                  <span className="font-mono">{t("Today at 09:30")}</span>
-                </div>
-                <p className="text-slate-800 leading-relaxed">
-                  `"${t('I scheduled our upcoming Tri-Party Academic Review for October 22 at 15:30. Simultaneous translation will be active on the call. Please confirm if that slot works for both of you.')}"`
-                </p>
-                <div className="pt-1 text-[11px] text-purple-700 font-mono">
-                  {t("Translated into preferred language • Verified Advisor Message")}
-                </div>
-              </div>
+              {(() => {
+                const roomMsgs = getRoomMessages('std-101');
+                const latestMsg = roomMsgs && roomMsgs.length > 0 ? roomMsgs[roomMsgs.length - 1] : null;
+                const activeCode = currentLanguage?.code || 'en';
+                const msgText = latestMsg
+                  ? ((latestMsg.translations && latestMsg.translations[activeCode]) || t(latestMsg.originalText) || latestMsg.originalText)
+                  : t('I scheduled our upcoming Tri-Party Academic Review for October 22 at 15:30. Simultaneous translation will be active on the call. Please confirm if that slot works for both of you.');
+
+                return (
+                  <div className="p-3.5 rounded-xl bg-purple-50/40 border border-purple-100 text-xs space-y-2">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <span className="font-bold text-slate-800">
+                        {latestMsg?.senderName || t("Dr. Sarah Jenkins (Advisor)")} ({latestMsg?.senderRole || "Advisor"})
+                      </span>
+                      <span className="font-mono">{latestMsg?.timestamp || t("Today at 09:30")}</span>
+                    </div>
+                    <p className="text-slate-800 leading-relaxed">
+                      "{msgText}"
+                    </p>
+                    <div className="pt-1 text-[11px] text-purple-700 font-mono flex items-center justify-between">
+                      <span>{t("Translated into preferred language • Verified Advisor Message")}</span>
+                      <span className="text-[10px] text-slate-400">1 Week Retention • Shared With All 4</span>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div className="text-center pt-1">
                 <Button
