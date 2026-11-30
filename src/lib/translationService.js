@@ -18,7 +18,7 @@ export function detectLanguage(text) {
 
 /**
  * Translate a single text string from fromLang to toLang.
- * Uses Google GTX -> MyMemory -> Dictionary fallback.
+ * Uses Local Dictionary (Bidirectional) -> MyMemory -> Google GTX -> Fallback.
  */
 export async function translateText(text, fromLang = 'auto', toLang = 'en') {
   if (!text || !text.trim()) return text;
@@ -26,43 +26,46 @@ export async function translateText(text, fromLang = 'auto', toLang = 'en') {
 
   const trimmed = text.trim();
 
-  // 1. Try local dictionary first for quick exact match
+  // 1. Try local dictionary first for instant exact match (forward & reverse)
   const localMatch = dictTranslate(trimmed, toLang);
   if (localMatch && localMatch !== trimmed) {
     return preserveNumbers(localMatch);
   }
 
-  // 2. Try Google GTX API (free, fast endpoint)
+  const src = fromLang === 'auto' ? detectLanguage(trimmed) : fromLang;
+  if (src === toLang) return trimmed;
+
+  // 2. Try MyMemory API (CORS enabled open endpoint)
   try {
-    const sl = fromLang || 'auto';
-    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${toLang}&dt=t&q=${encodeURIComponent(trimmed)}`;
-    const res = await fetch(gtxUrl, { method: 'GET' });
+    const pair = `${src}|${toLang}`;
+    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${pair}`;
+    const res = await fetch(myMemoryUrl, { signal: AbortSignal.timeout(3000) });
+    if (res.ok) {
+      const data = await res.json();
+      const candidate = data?.responseData?.translatedText;
+      if (candidate && !candidate.startsWith('MYMEMORY WARNING') && candidate !== trimmed) {
+        return preserveNumbers(candidate);
+      }
+    }
+  } catch (_) {
+    // Fall through to Google GTX
+  }
+
+  // 3. Try Google GTX API (free fallback)
+  try {
+    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${src}&tl=${toLang}&dt=t&q=${encodeURIComponent(trimmed)}`;
+    const res = await fetch(gtxUrl, { signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && Array.isArray(data[0])) {
         const translated = data[0].map((chunk) => chunk[0]).filter(Boolean).join('');
-        if (translated) {
+        if (translated && translated !== trimmed) {
           return preserveNumbers(translated);
         }
       }
     }
-  } catch (err) {
-    // Fall through to MyMemory
-  }
-
-  // 3. Try MyMemory API (CORS enabled open endpoint)
-  try {
-    const pair = `${fromLang === 'auto' ? detectLanguage(trimmed) : fromLang}|${toLang}`;
-    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${pair}`;
-    const res = await fetch(myMemoryUrl);
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.responseData?.translatedText) {
-        return preserveNumbers(data.responseData.translatedText);
-      }
-    }
-  } catch (err) {
-    // Fall through to dictionary / raw
+  } catch (_) {
+    // Fall through
   }
 
   return preserveNumbers(trimmed);
@@ -84,7 +87,7 @@ export async function generateAllTranslations(text, fromLang = 'auto') {
         if (trans) {
           translations[target] = trans;
         }
-      } catch (e) {
+      } catch (_) {
         // Ignore single language error
       }
     })

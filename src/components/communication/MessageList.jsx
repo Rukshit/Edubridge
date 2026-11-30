@@ -45,11 +45,33 @@ export function MessageList({ messages = [], activeLanguageCode = 'en', studentI
     });
   }, [messages, targetLang, studentId]);
 
-  const toggleTranslation = (id) => {
-    setTranslatedState((prev) => ({
-      ...prev,
-      [id]: prev[id] !== undefined ? !prev[id] : false,
-    }));
+  const toggleTranslation = async (msg) => {
+    const isOriginal = msg.originalLanguage === targetLang;
+    if (isOriginal) return;
+
+    const dynKey = `${msg.id}_${targetLang}`;
+    const hasTrans = (msg.translations && msg.translations[targetLang]) || dynamicTranslations[dynKey];
+
+    const currentState =
+      translatedState[msg.id] !== undefined
+        ? translatedState[msg.id]
+        : (!isOriginal && !!hasTrans);
+
+    const newState = !currentState;
+    setTranslatedState((prev) => ({ ...prev, [msg.id]: newState }));
+
+    // If enabling translation and not yet translated, perform instant fetch
+    if (newState && !hasTrans) {
+      try {
+        const trans = await translateText(msg.originalText, msg.originalLanguage, targetLang);
+        if (trans && trans !== msg.originalText) {
+          setDynamicTranslations((prev) => ({ ...prev, [dynKey]: trans }));
+          updateRoomMessageTranslation(studentId, msg.id, targetLang, trans);
+        }
+      } catch (e) {
+        console.warn('[MessageList] On-demand translation failed for', msg.id, e);
+      }
+    }
   };
 
   const getRoleBadgeVariant = (role) => {
@@ -123,6 +145,16 @@ export function MessageList({ messages = [], activeLanguageCode = 'en', studentI
               {displayedContent}
             </div>
 
+            {/* If translation is shown and differs from original text, display original quote */}
+            {showTranslation && translatedText && translatedText !== msg.originalText && (
+              <div className="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 italic">
+                <span className="font-semibold not-italic text-slate-700 block text-[10px] uppercase font-mono mb-0.5">
+                  {t('Original Text')} ({(msg.originalLanguage || 'EN').toUpperCase()}):
+                </span>
+                "{msg.originalText}"
+              </div>
+            )}
+
             {/* Translated Note & Toggle */}
             {!isOriginalLanguage && (
               <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-[11px]">
@@ -137,7 +169,7 @@ export function MessageList({ messages = [], activeLanguageCode = 'en', studentI
 
                 <button
                   type="button"
-                  onClick={() => toggleTranslation(msg.id)}
+                  onClick={() => toggleTranslation(msg)}
                   className="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Languages className="w-3 h-3" />

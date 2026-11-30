@@ -11,7 +11,7 @@ export function AppLayout() {
   const { currentLanguage, t } = useLanguage();
   const mainRef = useRef(null);
 
-  // Universal text translation observer for full page coverage
+  // Universal text translation watcher for full page coverage
   useEffect(() => {
     if (!mainRef.current) return;
 
@@ -46,10 +46,12 @@ export function AppLayout() {
         const trimmed = raw.trim();
 
         if (currentLanguage.code === 'en') {
+          // Restore original English text
           if (textNode.nodeValue !== raw) {
             textNode.nodeValue = raw;
           }
         } else {
+          // Translate to selected language
           const translated = t(trimmed);
           if (translated && translated !== trimmed) {
             const leading = raw.match(/^\s*/)[0];
@@ -60,13 +62,28 @@ export function AppLayout() {
       }
     };
 
-    // Run immediately and slightly delayed after child components mount
     translateSubtree(mainRef.current);
-    const timer = setTimeout(() => {
-      translateSubtree(mainRef.current);
-    }, 150);
+    const timer1 = setTimeout(() => translateSubtree(mainRef.current), 50);
+    const timer2 = setTimeout(() => translateSubtree(mainRef.current), 250);
 
-    return () => clearTimeout(timer);
+    // Observe DOM changes (dynamic routes, tabs, modals) to translate freshly mounted content
+    const observer = new MutationObserver(() => {
+      translateSubtree(mainRef.current);
+    });
+
+    try {
+      observer.observe(mainRef.current, {
+        childList: true,
+        subtree: true,
+        characterData: false,
+      });
+    } catch (_) {}
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      observer.disconnect();
+    };
   }, [location.pathname, currentLanguage.code, t]);
 
   return (

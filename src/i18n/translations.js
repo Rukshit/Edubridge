@@ -6,6 +6,438 @@
 
 // Comprehensive phrase translations map
 export const PHRASE_DICTIONARY = {
+  "Hello, how are you?": {
+        "te": "నమస్తే, మీరు ఎలా ఉన్నారు?",
+        "kn": "ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಿ?",
+        "ta": "வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்?",
+        "hi": "नमस्ते, आप कैसे हैं?",
+        "gu": "નમસ્તે, તમે કેમ છો?",
+        "es": "Hola, ¿cómo estás?",
+        "fr": "Bonjour, comment allez-vous ?"
+    },
+  "I am doing well, thank you.": {
+        "te": "నేను బాగున్నాను, ధన్యవాదాలు.",
+        "kn": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ, ಧನ್ಯವಾದಗಳು.",
+        "ta": "நான் நலமாக இருக்கிறேன், நன்றி.",
+        "hi": "मैं ठीक हूँ, धन्यवाद।",
+        "gu": "હું મજામાં છું, આભાર.",
+        "es": "Estoy bien, gracias.",
+        "fr": "Je vais bien, merci."
+    },
+  "Prompts:": {
+        "te": "ప్రాంప్ట్‌లు:",
+        "kn": "ಪ್ರಾಮ್ಟ್‌ಗಳು:",
+        "ta": "தூண்டுதல்கள்:",
+        "hi": "संकेत:",
+        "gu": "પ્રોમ્પ્ટ્સ:",
+        "es": "Sugerencias:",
+        "fr": "Suggestions :"
+    },
+  "Attach": {
+        "te": "జతచేయండి",
+        "kn": "ಲಗತ್ತಿಸಿ",
+        "ta": "இணைக்கவும்",
+        "hi": "संलग्न करें",
+        "gu": "જોડો",
+        "es": "Adjuntar",
+        "fr": "Joindre"
+    },
+  "Source Lang:": {
+        "te": "మూల భాష:",
+        "kn": "ಮೂಲ ಭಾಷೆ:",
+        "ta": "மூல மொழி:",
+        "hi": "स्रोत भाषा:",
+        "gu": "મૂળ ભાષા:",
+        "es": "Idioma de origen:",
+        "fr": "Langue source :"
+    },
+  "Send Message": {
+        "te": "సందేశం పంపు",
+        "kn": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+        "ta": "செய்தி அனுப்பு",
+        "hi": "संदेश भेजें",
+        "gu": "સંદેશ મોકલો",
+        "es": "Enviar mensaje",
+        "fr": "Envoyer un message"
+    },
+  "Translating...": {
+        "te": "అనువదిస్తోంది...",
+        "kn": "ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ...",
+        "ta": "மொழிபெயர்க்கப்படுகிறது...",
+        "hi": "अनुवाद हो रहा है...",
+        "gu": "ભાષાંતર થઈ રહ્યું છે...",
+        "es": "Traduciendo...",
+        "fr": "Traduction en cours..."
+    },
+  "Stored for 1 week \u2022 Shared with 4 members": {
+        "te": "1 వారం నిల్వ చేయబడింది • 4 మంది సభ్యులతో భాగస్వామ్యం చేయబడింది",
+        "kn": "1 ವಾರ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ • 4 ಸದಸ್ಯರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ",
+        "ta": "1 வாரம் சேமிக்கப்பட்டது • 4 உறுப்பினர்களுடன் பகிரப்பட்டது",
+        "hi": "1 सप्ताह के लिए संग्रहीत • 4 सदस्यों के साथ साझा",
+        "gu": "1 અઠવાડિયા માટે સંગ્રહિત • 4 સભ્યો સાથે શેર કરેલ",
+        "es": "Almacenado durante 1 semana • Compartido con 4 miembros",
+        "fr": "Stocké pendant 1 semaine • Partagé avec 4 membres"
+    },
+  "Visible to All 4 Members": {
+        "te": "మొత్తం 4 మంది సభ్యులకు కనిపిస్తుంది",
+        "kn": "ಎಲ್ಲಾ 4 ಸದಸ್ಯರಿಗೆ ಗೋಚರಿಸುತ್ತದೆ",
+        "ta": "அனைத்து 4 உறுப்பினர்களுக்கும் தெரியும்",
+        "hi": "सभी 4 सदस्यों को दृश्यमान",
+        "gu": "બધા 4 સભ્યોને દૃશ્યમાન",
+        "es": "Visible para los 4 miembros",
+        "fr": "Visible pour les 4 membres"
+    },
+  "Original Text": {
+        "te": "అసలు వచనం",
+        "kn": "ಮೂಲ ಪಠ್ಯ",
+        "ta": "அசல் உரை",
+        "hi": "मूल पाठ",
+        "gu": "મૂળ લખાણ",
+        "es": "Texto original",
+        "fr": "Texte original"
+    },
+  "Show Original": {
+        "te": "అసలు వచనాన్ని చూపించు",
+        "kn": "ಮೂಲವನ್ನು ತೋರಿಸಿ",
+        "ta": "அசலைக் காட்டு",
+        "hi": "मूल पाठ दिखाएं",
+        "gu": "મૂળ બતાવો",
+        "es": "Mostrar original",
+        "fr": "Afficher l'original"
+    },
+  "Translate to": {
+        "te": "కు అనువదించండి",
+        "kn": "ಗೆ ಅನುವಾದಿಸಿ",
+        "ta": "க்கு மொழிபெயர்க்கவும்",
+        "hi": "में अनुवाद करें",
+        "gu": "માં અનુવાદ કરો",
+        "es": "Traducir a",
+        "fr": "Traduire en"
+    },
+  "Translated to": {
+        "te": "కు అనువదించబడింది",
+        "kn": "ಗೆ ಅನುವಾದಿಸಲಾಗಿದೆ",
+        "ta": "க்கு மொழிபெயர்க்கப்பட்டது",
+        "hi": "में अनुवादित",
+        "gu": "માં અનુવાદિત",
+        "es": "Traducido a",
+        "fr": "Traduit en"
+    },
+  "Academic Context": {
+        "te": "అకాడెమిక్ సందర్భం",
+        "kn": "ಶೈಕ್ಷಣಿಕ ಸಂದರ್ಭ",
+        "ta": "கல்வி சூழல்",
+        "hi": "शैक्षणिक संदर्भ",
+        "gu": "શૈક્ષણિક સંદર્ભ",
+        "es": "Contexto Académico",
+        "fr": "Contexte Académique"
+    },
+  "Guide Wiki": {
+        "te": "గైడ్ వికీ",
+        "kn": "ಮಾರ್ಗದರ್ಶಿ ವಿಕಿ",
+        "ta": "வழிகாட்டி விக்கி",
+        "hi": "गाइड विकी",
+        "gu": "માર્ગદર્શિકા વિકી",
+        "es": "Guía Wiki",
+        "fr": "Guide Wiki"
+    },
+  "Active Tri-Party Session": {
+        "te": "క్రియాశీల ట్రై-పార్టీ సెషన్",
+        "kn": "ಸಕ್ರಿಯ ತ್ರಿ-ಪಕ್ಷೀಯ ಅಧಿವೇಶನ",
+        "ta": "செயலில் உள்ள முத்தரப்பு அமர்வு",
+        "hi": "सक्रिय त्रि-पक्षीय सत्र",
+        "gu": "સક્રિય ત્રિ-પક્ષીય સત્ર",
+        "es": "Sesión Tripartita Activa",
+        "fr": "Session Tripartite Active"
+    },
+  "Simultaneous Translation Active": {
+        "te": "ఏకకాల అనువాదం సక్రియం",
+        "kn": "ಏಕಕಾಲಿಕ ಅನುವಾದ ಸಕ್ರಿಯವಾಗಿದೆ",
+        "ta": "ஒரே நேரத்தில் மொழிபெயர்ப்பு செயலில் உள்ளது",
+        "hi": "एक साथ अनुवाद सक्रिय",
+        "gu": "એકસાથે અનુવાદ સક્રિય",
+        "es": "Traducción Simultánea Activa",
+        "fr": "Traduction Simultanée Active"
+    },
+  "Room Policy": {
+        "te": "గది విధానం",
+        "kn": "ಕೊಠಡಿ ನೀತಿ",
+        "ta": "அறை கொள்கை",
+        "hi": "कक्ष नीति",
+        "gu": "રૂમ નીતિ",
+        "es": "Política de Sala",
+        "fr": "Politique de la Salle"
+    },
+  "Schedule Tri-Party Meeting": {
+        "te": "ట్రై-పార్టీ సమావేశాన్ని షెడ్యూల్ చేయండి",
+        "kn": "ತ್ರಿ-ಪಕ್ಷೀಯ ಸಭೆಯನ್ನು ನಿಗದಿಪಡಿಸಿ",
+        "ta": "முத்தரப்பு கூட்டத்தை திட்டமிடுங்கள்",
+        "hi": "त्रि-पक्षीय बैठक निर्धारित करें",
+        "gu": "ત્રિ-પક્ષીય મીટિંગ શેડ્યૂલ કરો",
+        "es": "Programar Reunión Tripartita",
+        "fr": "Planifier une Réunion Tripartite"
+    },
+  "Switch Demo Student:": {
+        "te": "డెమో విద్యార్థిని మార్చండి:",
+        "kn": "ಡೆಮೊ ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಬದಲಿಸಿ:",
+        "ta": "டெமோ மாணவரை மாற்றவும்:",
+        "hi": "डेमो छात्र बदलें:",
+        "gu": "ડેમો વિદ્યાર્થી બદલો:",
+        "es": "Cambiar Estudiante Demo:",
+        "fr": "Changer d'Étudiant Démo :"
+    },
+  "Course-Wise Lecture & Lab Attendance": {
+        "te": "కోర్సుల వారీగా లెక్చర్ & ల్యాబ్ హాజరు",
+        "kn": "ಕೋರ್ಸ್-ವಾರು ಉಪನ್ಯಾಸ ಮತ್ತು ಲ್ಯಾಬ್ ಹಾಜರಾತಿ",
+        "ta": "பாடநெறி வாரியான விரிவுரை மற்றும் ஆய்வக வருகை",
+        "hi": "पाठ्यक्रम-वार व्याख्यान और लैब उपस्थिति",
+        "gu": "કોર્સ મુજબ લેક્ચર અને લેબ હાજરી",
+        "es": "Asistencia a Clases y Laboratorios por Curso",
+        "fr": "Présence aux Cours et TP par Matière"
+    },
+  "Course": {
+        "te": "కోర్సు",
+        "kn": "ಕೋರ್ಸ್",
+        "ta": "பாடநெறி",
+        "hi": "पाठ्यक्रम",
+        "gu": "કોર્સ",
+        "es": "Curso",
+        "fr": "Cours"
+    },
+  "Faculty Instructor": {
+        "te": "ఫ్యాకల్టీ బోధకుడు",
+        "kn": "ಅಧ್ಯಾಪಕ ಬೋಧಕ",
+        "ta": "ஆசிரியர் பயிற்றுவிப்பாளர்",
+        "hi": "संकाय प्रशिक्षक",
+        "gu": "ફેકલ્ટી પ્રશિક્ષક",
+        "es": "Profesor Instructor",
+        "fr": "Enseignant Responsable"
+    },
+  "Attended / Total": {
+        "te": "హాజరైనవి / మొత్తం",
+        "kn": "ಹಾಜರಾದವರು / ಒಟ್ಟು",
+        "ta": "கலந்துகொண்டவை / மொத்தம்",
+        "hi": "उपस्थित / कुल",
+        "gu": "હાજર / કુલ",
+        "es": "Asistidas / Total",
+        "fr": "Présent / Total"
+    },
+  "Percentage": {
+        "te": "శాతం",
+        "kn": "ಶೇಕಡಾವಾರು",
+        "ta": "சதவீதம்",
+        "hi": "प्रतिशत",
+        "gu": "ટકાવારી",
+        "es": "Porcentaje",
+        "fr": "Pourcentage"
+    },
+  "Exam Eligibility": {
+        "te": "పరీక్ష అర్హత",
+        "kn": "ಪರೀಕ್ಷೆಯ ಅರ್ಹತೆ",
+        "ta": "தேர்வு தகுதி",
+        "hi": "परीक्षा पात्रता",
+        "gu": "પરીક્ષા પાત્રતા",
+        "es": "Elegibilidad para Examen",
+        "fr": "Admissibilité à l'Examen"
+    },
+  "Eligible": {
+        "te": "అర్హులు",
+        "kn": "ಅರ್ಹರು",
+        "ta": "தகுதியுடையவர்",
+        "hi": "पात्र",
+        "gu": "પાત્ર",
+        "es": "Elegible",
+        "fr": "Éligible"
+    },
+  "Low Risk (>75%)": {
+        "te": "తక్కువ ప్రమాదం (>75%)",
+        "kn": "ಕಡಿಮೆ ಅಪಾಯ (>75%)",
+        "ta": "குறைந்த ஆபத்து (>75%)",
+        "hi": "कम जोखिम (>75%)",
+        "gu": "ઓછું જોખમ (>75%)",
+        "es": "Riesgo Bajo (>75%)",
+        "fr": "Faible Risque (>75%)"
+    },
+  "Moderate Risk (<75%)": {
+        "te": "మితమైన ప్రమాదం (<75%)",
+        "kn": "ಮಧ್ಯಮ ಅಪಾಯ (<75%)",
+        "ta": "மிதமான ஆபத்து (<75%)",
+        "hi": "मध्यम जोखिम (<75%)",
+        "gu": "મધ્યમ જોખમ (<75%)",
+        "es": "Riesgo Moderado (<75%)",
+        "fr": "Risque Modéré (<75%)"
+    },
+  "Date": {
+        "te": "తేదీ",
+        "kn": "ದಿನಾಂಕ",
+        "ta": "தேதி",
+        "hi": "दिनांक",
+        "gu": "તારીખ",
+        "es": "Fecha",
+        "fr": "Date"
+    },
+  "Time Slot": {
+        "te": "సమయ స్లాట్",
+        "kn": "ಸಮಯ ಸ್ಲಾట్",
+        "ta": "நேர ஸ்లాట్",
+        "hi": "समय स्लॉट",
+        "gu": "સમય સ્લોટ",
+        "es": "Horario",
+        "fr": "Créneau Horaire"
+    },
+  "Subject": {
+        "te": "విషయం",
+        "kn": "ವಿಷಯ",
+        "ta": "பாடம்",
+        "hi": "विषय",
+        "gu": "વિષય",
+        "es": "Materia",
+        "fr": "Matière"
+    },
+  "Remarks": {
+        "te": "వ్యాఖ్యలు",
+        "kn": "ಟಿಪ್ಪಣಿಗಳು",
+        "ta": "கருத்துகள்",
+        "hi": "टिप्पणियाँ",
+        "gu": "ટિપ્પણીઓ",
+        "es": "Observaciones",
+        "fr": "Remarques"
+    },
+  "Quiz 1": {
+        "te": "క్విజ్ 1",
+        "kn": "ರಸಪ್ರಶ್ನೆ 1",
+        "ta": "வினாடி வினா 1",
+        "hi": "क्विज़ 1",
+        "gu": "ક્વિઝ 1",
+        "es": "Prueba 1",
+        "fr": "Quiz 1"
+    },
+  "Midterm Exam": {
+        "te": "మిడ్‌టర్మ్ పరీక్ష",
+        "kn": "ಮಧ್ಯಾವಧಿ ಪರೀಕ್ಷೆ",
+        "ta": "இடைக்காலத் தேர்வு",
+        "hi": "मध्यावधि परीक्षा",
+        "gu": "મિડટર્મ પરીક્ષા",
+        "es": "Examen Parcial",
+        "fr": "Examen de Mi-Session"
+    },
+  "Assignment 1": {
+        "te": "అసైన్‌మెంట్ 1",
+        "kn": "ನಿಯೋಜನೆ 1",
+        "ta": "பணி 1",
+        "hi": "असाइनमेंट 1",
+        "gu": "અસાઇનમેન્ટ 1",
+        "es": "Tarea 1",
+        "fr": "Devoir 1"
+    },
+  "Project Milestone": {
+        "te": "ప్రాజెక్ట్ మైలురాయి",
+        "kn": "ಯೋಜನೆಯ ಮೈಲಿಗಲ್ಲು",
+        "ta": "திட்ட மைல்கல்",
+        "hi": "परियोजना मील का पत्थर",
+        "gu": "પ્રોજેક્ટ માઇલસ્ટોન",
+        "es": "Hito de Proyecto",
+        "fr": "Étape du Projet"
+    },
+  "Full Gradebook": {
+        "te": "పూర్తి గ్రేడ్‌బుక్",
+        "kn": "ಸಂಪೂರ್ಣ ಗ್ರೇಡ್‌ಬುಕ್",
+        "ta": "முழு மதிப்பெண் புத்தகம்",
+        "hi": "पूरी ग्रेडबुक",
+        "gu": "સંપૂર્ણ ગ્રેડબુક",
+        "es": "Libro de Calificaciones Completo",
+        "fr": "Relevé de Notes Complet"
+    },
+  "Pending Deadlines": {
+        "te": "పెండింగ్ గడువులు",
+        "kn": "ಬಾಕಿ ಇರುವ ಗಡುವುಗಳು",
+        "ta": "நிலுவையில் உள்ள காலக்கெடு",
+        "hi": "लंबित समय सीमा",
+        "gu": "બાકી સમયમર્યાદા",
+        "es": "Plazos Pendientes",
+        "fr": "Échéances en Attente"
+    },
+  "Due": {
+        "te": "గడువు",
+        "kn": "ಗಡುವು",
+        "ta": "காலக்கெடு",
+        "hi": "नियत",
+        "gu": "મુદત",
+        "es": "Vence",
+        "fr": "Échéance"
+    },
+  "Pts": {
+        "te": "పాయింట్లు",
+        "kn": "ಅಂಕಗಳು",
+        "ta": "புள்ளிகள்",
+        "hi": "अंक",
+        "gu": "પોઇન્ટ્સ",
+        "es": "Pts",
+        "fr": "Pts"
+    },
+  "Max": {
+        "te": "గరిష్టం",
+        "kn": "ಗರಿಷ್ಠ",
+        "ta": "அதிகபட்சம்",
+        "hi": "अधिकतम",
+        "gu": "મહત્તમ",
+        "es": "Máx",
+        "fr": "Max"
+    },
+  "Submit Coursework": {
+        "te": "కోర్స్‌వర్క్ సమర్పించండి",
+        "kn": "ಕೋರ್ಸ್‌ವರ್ಕ್ ಸಲ್ಲಿಸಿ",
+        "ta": "பாடத்திட்டத்தை சமர்ப்பிக்கவும்",
+        "hi": "कोर्सवर्क जमा करें",
+        "gu": "કોર્સવર્ક સબમિટ કરો",
+        "es": "Entregar Tarea",
+        "fr": "Soumettre le Devoir"
+    },
+  "Continuous Assessment": {
+        "te": "నిరంతర మూల్యాంకనం",
+        "kn": "ನಿರಂತರ ಮೌಲ್ಯಮಾಪನ",
+        "ta": "தொடர் மதிப்பீடு",
+        "hi": "सतत मूल्यांकन",
+        "gu": "સતત મૂલ્યાંકન",
+        "es": "Evaluación Continua",
+        "fr": "Contrôle Continu"
+    },
+  "Confirm attendance for tri-party meeting": {
+        "te": "ట్రై-పార్టీ సమావేశానికి హాజరును నిర్ధారించండి",
+        "kn": "ತ್ರಿ-ಪಕ್ಷೀಯ ಸಭೆಗೆ ಹಾಜರಾತಿಯನ್ನು ದೃಢೀಕರಿಸಿ",
+        "ta": "முத்தரப்பு கூட்டத்திற்கான வருகையை உறுதிப்படுத்தவும்",
+        "hi": "त्रि-पक्षीय बैठक के लिए उपस्थिति की पुष्टि करें",
+        "gu": "ત્રિ-પક્ષીય મીટિંગ માટે હાજરીની પુષ્ટિ કરો",
+        "es": "Confirmar asistencia a la reunión tripartita",
+        "fr": "Confirmer la présence à la réunion tripartite"
+    },
+  "Inquire about assignment extension": {
+        "te": "అసైన్‌మెంట్ పొడిగింపు గురించి విచారించండి",
+        "kn": "ನಿಯೋಜನೆ ವಿಸ್ತರಣೆಯ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ",
+        "ta": "பணி நீட்டிப்பு பற்றி விசாரிக்கவும்",
+        "hi": "असाइनमेंट विस्तार के बारे में पूछताछ करें",
+        "gu": "અસાઇનમેન્ટ લંબાવવા વિશે પૂછપરછ કરો",
+        "es": "Consultar sobre prórroga de tarea",
+        "fr": "Demander une prolongation pour le devoir"
+    },
+  "Submit medical leave slip": {
+        "te": "వైద్య సెలవు పత్రాన్ని సమర్పించండి",
+        "kn": "ವೈದ್ಯಕೀಯ ರಜೆ ಚೀಟಿಯನ್ನು ಸಲ್ಲಿಸಿ",
+        "ta": "மருத்துவ விடுப்பு சீட்டை சமர்ப்பிக்கவும்",
+        "hi": "चिकित्सा अवकाश पर्ची जमा करें",
+        "gu": "તબીબી રજા સ્લિપ સબમિટ કરો",
+        "es": "Presentar justificante médico",
+        "fr": "Soumettre un certificat médical"
+    },
+  "Request course syllabus clarification": {
+        "te": "కోర్సు సిలబస్ వివరణను అభ్యర్థించండి",
+        "kn": "ಕೋರ್ಸ್ ಪಠ್ಯಕ್ರಮದ ಸ್ಪಷ್ಟೀಕರಣವನ್ನು ವಿನಂತಿಸಿ",
+        "ta": "பாடத்திட்ட விளக்கத்தைக் கோருங்கள்",
+        "hi": "पाठ्यक्रम स्पष्टीकरण का अनुरोध करें",
+        "gu": "કોર્સ અભ્યાસક્રમ સ્પષ્ટતાની વિનંતી કરો",
+        "es": "Solicitar aclaración sobre el programa del curso",
+        "fr": "Demander des éclaircissements sur le syllabus"
+    },
   "Student Dashboard": {
     "te": "విద్యార్థి డాష్‌బోర్డ్",
     "ta": "மாணவர் டாஷ்போர்டு",
@@ -2181,22 +2613,22 @@ export function preserveNumbers(str) {
  * @param {Record<string,string>} [vars] - optional interpolation vars
  * @returns {string}
  */
-export function translate(keyOrPhrase, langCode, vars = {}) {
+export function translate(keyOrPhrase, langCode = 'en', vars = {}) {
   if (!keyOrPhrase || typeof keyOrPhrase !== 'string') return keyOrPhrase || '';
-  if (!langCode || langCode === 'en') return keyOrPhrase;
 
   const trimmed = keyOrPhrase.trim();
+  const target = langCode || 'en';
 
   // 1. Direct key lookup in translations dictionary
   let entry = translations[trimmed];
 
   // 2. Direct phrase lookup in PHRASE_DICTIONARY
-  if (!entry && PHRASE_DICTIONARY[trimmed]) {
+  if (!entry && typeof PHRASE_DICTIONARY !== 'undefined' && PHRASE_DICTIONARY[trimmed]) {
     entry = PHRASE_DICTIONARY[trimmed];
   }
 
-  // 3. Case-insensitive phrase lookup
-  if (!entry) {
+  // 3. Case-insensitive phrase lookup in PHRASE_DICTIONARY
+  if (!entry && typeof PHRASE_DICTIONARY !== 'undefined') {
     const lower = trimmed.toLowerCase();
     for (const [phrase, trans] of Object.entries(PHRASE_DICTIONARY)) {
       if (phrase.toLowerCase() === lower) {
@@ -2206,18 +2638,72 @@ export function translate(keyOrPhrase, langCode, vars = {}) {
     }
   }
 
-  // 4. If key lookup or phrase lookup matched
-  let result = trimmed;
-  if (entry) {
-    result = entry[langCode] || entry['en'] || trimmed;
+  // 4. Case-insensitive key lookup in translations
+  if (!entry) {
+    const lower = trimmed.toLowerCase();
+    for (const [key, trans] of Object.entries(translations)) {
+      if (key.toLowerCase() === lower) {
+        entry = trans;
+        break;
+      }
+    }
   }
 
-  // 5. Interpolate variables if passed
-  Object.entries(vars).forEach(([k, v]) => {
-    result = result.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), v);
-  });
+  // 5. Bidirectional reverse lookup across PHRASE_DICTIONARY values
+  // Enables translating user messages sent in Telugu, Kannada, Tamil, Hindi, etc. into English and other languages
+  if (!entry && typeof PHRASE_DICTIONARY !== 'undefined') {
+    const cleanInput = trimmed.replace(/[.,?!:;]/g, '').trim().toLowerCase();
+    for (const [phraseKey, transObj] of Object.entries(PHRASE_DICTIONARY)) {
+      if (phraseKey.replace(/[.,?!:;]/g, '').trim().toLowerCase() === cleanInput) {
+        entry = transObj;
+        break;
+      }
+      for (const [lang, val] of Object.entries(transObj)) {
+        if (typeof val === 'string') {
+          const cleanVal = val.replace(/[.,?!:;]/g, '').trim().toLowerCase();
+          if (val.trim() === trimmed || val.trim().toLowerCase() === trimmed.toLowerCase() || cleanVal === cleanInput) {
+            entry = { en: phraseKey, ...transObj };
+            break;
+          }
+        }
+      }
+      if (entry) break;
+    }
+  }
 
-  // 6. Guarantee standard Latin/Arabic numerals (0-9)
+  // 6. Bidirectional reverse lookup across translations values
+  if (!entry) {
+    const cleanInput = trimmed.replace(/[.,?!:;]/g, '').trim().toLowerCase();
+    for (const [key, transObj] of Object.entries(translations)) {
+      for (const [lang, val] of Object.entries(transObj)) {
+        if (typeof val === 'string') {
+          const cleanVal = val.replace(/[.,?!:;]/g, '').trim().toLowerCase();
+          if (val.trim() === trimmed || val.trim().toLowerCase() === trimmed.toLowerCase() || cleanVal === cleanInput) {
+            entry = transObj;
+            break;
+          }
+        }
+      }
+      if (entry) break;
+    }
+  }
+
+  // 7. If entry found, return translated string for target language
+  let result = trimmed;
+  if (entry) {
+    result = entry[target] || entry['en'] || trimmed;
+  } else if (target === 'en') {
+    result = trimmed;
+  }
+
+  // 8. Interpolate variables if passed
+  if (vars && typeof vars === 'object') {
+    Object.entries(vars).forEach(([k, v]) => {
+      result = result.replace(new RegExp(`\{\{${k}\}\}`, 'g'), v);
+    });
+  }
+
+  // 9. Guarantee standard Latin/Arabic numerals (0-9)
   return preserveNumbers(result);
 }
 
