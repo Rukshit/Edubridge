@@ -13,8 +13,10 @@ import {
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function CalendarPage() {
+  const { t } = useLanguage();
   const [filterType, setFilterType] = useState('ALL');
 
   const events = [
@@ -95,7 +97,7 @@ export function CalendarPage() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-heading">
-              Academic Calendar & Schedule
+              {t('cal_title')} & Schedule
             </h2>
             <Badge variant="indigo" size="sm">
               October – November 2026

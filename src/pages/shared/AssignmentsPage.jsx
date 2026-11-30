@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   FileCheck2,
   Calendar,
@@ -17,8 +17,10 @@ import { Input } from '../../components/ui/Input';
 import { Tabs } from '../../components/ui/Tabs';
 import { Modal } from '../../components/ui/Modal';
 import { SAMPLE_ASSIGNMENTS } from '../../data/sampleAssignments';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function AssignmentsPage() {
+  const { t } = useLanguage();
   const [assignments, setAssignments] = useState(SAMPLE_ASSIGNMENTS);
   const [activeTab, setActiveTab] = useState('ALL');
   const [search, setSearch] = useState('');
@@ -40,8 +42,8 @@ export function AssignmentsPage() {
 
   const tabs = [
     { id: 'ALL', label: 'All Coursework', badge: assignments.length },
-    { id: 'Pending', label: 'Pending Deadlines', badge: pendingCount },
-    { id: 'Graded', label: 'Graded & Evaluated', badge: gradedCount },
+    { id: 'Pending', label: t('asgn_pending'), badge: pendingCount },
+    { id: 'Graded', label: t('asgn_graded'), badge: gradedCount },
   ];
 
   const handleSubmitAssignment = (e) => {
@@ -74,7 +76,7 @@ export function AssignmentsPage() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-heading">
-              Coursework & Assignments
+              {t('asgn_title')}
             </h2>
             <Badge variant="indigo" size="sm">
               Continuous Assessment
@@ -223,7 +225,7 @@ export function AssignmentsPage() {
         isOpen={!!submitModalAsg}
         onClose={() => setSubmitModalAsg(null)}
         title={`Submit: ${submitModalAsg?.title}`}
-        description={`Course: ${submitModalAsg?.courseCode} • Due by ${submitModalAsg?.dueDate} ${submitModalAsg?.dueTime}`}
+        description={`Course: ${submitModalAsg?.courseCode} â€¢ Due by ${submitModalAsg?.dueDate} ${submitModalAsg?.dueTime}`}
       >
         <form onSubmit={handleSubmitAssignment} className="space-y-3 text-xs">
           <div>
@@ -279,3 +281,4 @@ export function AssignmentsPage() {
     </div>
   );
 }
+

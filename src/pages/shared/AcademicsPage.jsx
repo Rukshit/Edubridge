@@ -16,8 +16,10 @@ import { StatCard } from '../../components/dashboard/StatCard';
 import { SAMPLE_COURSES } from '../../data/sampleCourses';
 import { CURRENT_STUDENT } from '../../data/sampleStudents';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function AcademicsPage() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const rawName = user?.profile?.full_name || '';
   const resolvedStudentName =

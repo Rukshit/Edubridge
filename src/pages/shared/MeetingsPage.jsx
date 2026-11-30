@@ -16,8 +16,10 @@ import { Tabs } from '../../components/ui/Tabs';
 import { Modal } from '../../components/ui/Modal';
 import { SAMPLE_MEETINGS } from '../../data/sampleMeetings';
 import { SAMPLE_STUDENTS } from '../../data/sampleStudents';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function MeetingsPage() {
+  const { t } = useLanguage();
   const [meetings, setMeetings] = useState(SAMPLE_MEETINGS);
   const [activeTab, setActiveTab] = useState('Upcoming');
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);

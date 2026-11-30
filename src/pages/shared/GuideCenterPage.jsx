@@ -16,8 +16,10 @@ import { Button } from '../../components/ui/Button';
 import { Tabs } from '../../components/ui/Tabs';
 import { SAMPLE_GUIDES } from '../../data/sampleGuides';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function GuideCenterPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [search, setSearch] = useState('');
@@ -49,7 +51,7 @@ export function GuideCenterPage() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-heading">
-              Contextual Guide Center & University Wiki
+              {t('guide_title')} & University Wiki
             </h2>
             <Badge variant="indigo" size="sm">
               Official Regulations

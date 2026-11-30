@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   CalendarCheck2,
@@ -34,6 +34,7 @@ import { QuickActions } from '../../components/dashboard/QuickActions';
 import { NoticeCard, MeetingCard } from '../../components/dashboard/NoticeCard';
 import { Modal } from '../../components/ui/Modal';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { parentStudentService } from '../../lib/supabaseClient';
 import { SAMPLE_NOTICES } from '../../data/sampleNotices';
 import { SAMPLE_MEETINGS } from '../../data/sampleMeetings';
@@ -42,6 +43,7 @@ import { SAMPLE_ROOM_CONVERSATIONS } from '../../data/sampleChats';
 export function StudentDashboard() {
   const navigate = useNavigate();
   const { user, deviceLabel } = useAuth();
+  const { t, currentLanguage } = useLanguage();
 
   // Dynamic student identity from registered/authenticated account
   const rawName = user?.profile?.full_name || '';
@@ -280,7 +282,7 @@ export function StudentDashboard() {
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-mono font-bold text-blue-300 bg-blue-900/60 border border-blue-700/60 px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-blue-400" />
-              Marwadi University • B.Tech ICT Final Year
+              Marwadi University â€¢ B.Tech ICT Final Year
             </span>
             <span className="text-xs font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-2.5 py-1 rounded-full flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -303,7 +305,7 @@ export function StudentDashboard() {
             </div>
             <div className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
               <span className="text-slate-400">Language:</span>
-              <strong className="text-amber-300 uppercase">{preferredLang === 'te' ? 'Telugu (తెలుగు)' : preferredLang.toUpperCase()}</strong>
+              <strong className="text-amber-300 uppercase">{preferredLang === 'te' ? 'Telugu (à°¤à±†à°²à±à°—à±)' : preferredLang.toUpperCase()}</strong>
             </div>
           </div>
 
@@ -388,7 +390,7 @@ export function StudentDashboard() {
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
                 <span className="flex items-center gap-2 text-slate-900">
                   <BookOpen className="w-4 h-4 text-blue-600" />
-                  Registered Department Courses • Semester 8
+                  Registered Department Courses â€¢ Semester 8
                 </span>
                 <Link to="/app/academics" className="text-xs font-semibold text-blue-600 hover:underline">
                   Full Gradebook &rarr;
@@ -414,7 +416,7 @@ export function StudentDashboard() {
                       {course.name}
                     </h4>
                     <span className="text-[11px] text-slate-400">
-                      Credits: {course.credits} • Internal Assessment: {course.internalMarks}
+                      Credits: {course.credits} â€¢ Internal Assessment: {course.internalMarks}
                     </span>
                   </div>
 
@@ -586,7 +588,7 @@ export function StudentDashboard() {
                 </div>
                 <div className="space-y-0.5">
                   <h4 className="font-bold text-slate-900 text-sm">Dr. Sarah Jenkins</h4>
-                  <p className="text-[11px] text-slate-500">Associate Professor • ICT Capstone Advisor</p>
+                  <p className="text-[11px] text-slate-500">Associate Professor â€¢ ICT Capstone Advisor</p>
                   <p className="text-[11px] text-blue-600 font-mono">sarah.jenkins@marwadiuniversity.ac.in</p>
                 </div>
               </div>
@@ -594,7 +596,7 @@ export function StudentDashboard() {
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-600 space-y-1">
                 <div className="flex items-center justify-between text-[11px] text-slate-500">
                   <span className="font-semibold text-slate-700">Office Hours & Mentoring</span>
-                  <span>Mon - Fri • 3:00 - 5:00 PM</span>
+                  <span>Mon - Fri â€¢ 3:00 - 5:00 PM</span>
                 </div>
                 <p className="text-[11px] text-slate-600">
                   Office: Academic Block 4, Cabin 208, ICT Wing.
@@ -683,7 +685,7 @@ export function StudentDashboard() {
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                 <span className="text-[11px] text-slate-500">Student Roll / Name:</span>
                 <div className="font-bold text-slate-900">
-                  {studentRoll} • {studentName} ({department})
+                  {studentRoll} â€¢ {studentName} ({department})
                 </div>
                 <div className="text-[11px] text-rose-600 font-mono">
                   Deadline: {submitModalAsg?.dueDate}
@@ -739,7 +741,7 @@ export function StudentDashboard() {
         isOpen={!!selectedNotice}
         onClose={() => setSelectedNotice(null)}
         title={selectedNotice?.title}
-        description={`Published by ${selectedNotice?.publishedBy} • ${selectedNotice?.date}`}
+        description={`Published by ${selectedNotice?.publishedBy} â€¢ ${selectedNotice?.date}`}
       >
         <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
@@ -757,3 +759,4 @@ export function StudentDashboard() {
     </div>
   );
 }
+

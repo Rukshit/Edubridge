@@ -18,12 +18,14 @@ import { Input } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { OtpVerificationDialog } from '../../components/auth/OtpModal';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { authService, otpService } from '../../lib/supabaseClient';
 
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { loginWithPassword, loginWithOtp, sessionConflictNotice, clearConflictNotice } = useAuth();
+  const { t } = useLanguage();
 
   const [authMode, setAuthMode] = useState('password'); // 'password' | 'otp'
   const [email, setEmail] = useState('');
@@ -338,7 +340,7 @@ export function LoginPage() {
 
           {/* Registration link */}
           <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
-            Don't have an account yet?{' '}
+            {t('login_no_account')}{' '}
             <Link to="/register" className="font-bold text-blue-600 hover:underline">
               Create University Account
             </Link>
@@ -408,6 +410,7 @@ export function LoginPage() {
     </div>
   );
 }
+
 
 
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Settings,
   User,
@@ -17,7 +17,7 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export function SettingsPage() {
   const { currentRole } = useRole();
-  const { currentLanguage, changeLanguage, supportedLanguages, autoTranslateEnabled, setAutoTranslateEnabled } = useLanguage();
+  const { currentLanguage, changeLanguage, supportedLanguages, autoTranslateEnabled, setAutoTranslateEnabled, t } = useLanguage();
 
   const [savedNotification, setSavedNotification] = useState(false);
   const [emailAlerts, setEmailAlerts] = useState(true);
@@ -38,7 +38,7 @@ export function SettingsPage() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-heading">
-              Platform & Account Settings
+              {t('settings_title')}
             </h2>
             <Badge variant="indigo" size="sm">
               Preferences
@@ -52,7 +52,7 @@ export function SettingsPage() {
         {savedNotification && (
           <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>Preferences saved locally!</span>
+            <span>{t('settings_saved')}</span>
           </div>
         )}
       </div>
@@ -114,13 +114,13 @@ export function SettingsPage() {
           <CardHeader>
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Globe className="w-4 h-4 text-emerald-600" />
-              Language & Automatic Translation Engine
+              {t('settings_language')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-5 space-y-4 text-xs">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">
-                Preferred Interface & Communication Language
+                {t('settings_preferred_language')}
               </label>
               <select
                 value={currentLanguage.code}
@@ -206,7 +206,7 @@ export function SettingsPage() {
                   Share Real-time Attendance with Linked Parent
                 </span>
                 <span className="text-[11px] text-slate-500">
-                  Mandatory under University Academic Regulation §4.2 for undergraduate students.
+                  Mandatory under University Academic Regulation Â§4.2 for undergraduate students.
                 </span>
               </div>
               <input
@@ -228,3 +228,4 @@ export function SettingsPage() {
     </div>
   );
 }
+

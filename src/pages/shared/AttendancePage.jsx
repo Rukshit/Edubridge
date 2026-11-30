@@ -17,8 +17,10 @@ import { Modal } from '../../components/ui/Modal';
 import { SAMPLE_ATTENDANCE_SUMMARY } from '../../data/sampleAttendance';
 import { CURRENT_STUDENT } from '../../data/sampleStudents';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function AttendancePage() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const rawName = user?.profile?.full_name || '';
   const resolvedStudentName =

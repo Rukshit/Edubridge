@@ -15,8 +15,10 @@ import { Button } from '../../components/ui/Button';
 import { Tabs } from '../../components/ui/Tabs';
 import { Modal } from '../../components/ui/Modal';
 import { SAMPLE_NOTICES } from '../../data/sampleNotices';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function NoticesPage() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [search, setSearch] = useState('');
   const [activeNotice, setActiveNotice] = useState(null);
