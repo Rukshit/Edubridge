@@ -1,6 +1,6 @@
 /**
  * EduBridge i18n Translation Dictionary
- * Supported: en, te, gu, hi, es, fr, zh, ar, bn, pt
+ * Supported: en, te, ta, kn, gu, hi, es, fr, zh, ar, bn, pt
  */
 
 const translations = {
@@ -8,6 +8,8 @@ const translations = {
   nav_overview: {
     en: 'Overview',
     te: 'అవలోకనం',
+    ta: 'கண்ணோட்டம்',
+    kn: 'ಅವಲೋಕನ',
     gu: 'ઓવરવ્યૂ',
     hi: 'अवलोकन',
     es: 'Resumen',
@@ -20,6 +22,8 @@ const translations = {
   nav_communication: {
     en: 'Communication Rooms',
     te: 'కమ్యూనికేషన్ గదులు',
+    ta: 'தொடர்பு அறைகள்',
+    kn: 'ಸಂವಹನ ಕೊಠಡಿಗಳು',
     gu: 'સંવાદ રૂમ',
     hi: 'संचार कक्ष',
     es: 'Salas de Comunicación',
@@ -32,6 +36,8 @@ const translations = {
   nav_attendance: {
     en: 'Attendance',
     te: 'హాజరు',
+    ta: 'வருகை',
+    kn: 'ಹಾಜರಾತಿ',
     gu: 'હાજરી',
     hi: 'उपस्थिति',
     es: 'Asistencia',
@@ -44,6 +50,8 @@ const translations = {
   nav_academics: {
     en: 'Academics',
     te: 'అకాడెమిక్స్',
+    ta: 'கல்வி',
+    kn: 'ಶೈಕ್ಷಣಿಕ',
     gu: 'શૈક્ષણિક',
     hi: 'शैक्षणिक',
     es: 'Académico',
@@ -56,6 +64,8 @@ const translations = {
   nav_assignments: {
     en: 'Assignments',
     te: 'అసైన్మెంట్లు',
+    ta: 'பணிகள்',
+    kn: 'ನಿಯೋಜನೆಗಳು',
     gu: 'સોંપણીઓ',
     hi: 'असाइनमेंट',
     es: 'Tareas',
@@ -68,6 +78,8 @@ const translations = {
   nav_notices: {
     en: 'Notices & Circulars',
     te: 'నోటీసులు & సర్క్యులర్లు',
+    ta: 'அறிவிப்புகள் மற்றும் சுற்றறிக்கைகள்',
+    kn: 'ಸೂಚನೆಗಳು ಮತ್ತು ಸುತ್ತೋಲೆಗಳು',
     gu: 'સૂચનાઓ અને પરિપત્રો',
     hi: 'नोटिस और परिपत्र',
     es: 'Avisos y Circulares',
@@ -80,6 +92,8 @@ const translations = {
   nav_meetings: {
     en: 'Meetings',
     te: 'సమావేశాలు',
+    ta: 'கூட்டங்கள்',
+    kn: 'ಸಭೆಗಳು',
     gu: 'મીટિંગ્સ',
     hi: 'बैठकें',
     es: 'Reuniones',
@@ -92,6 +106,8 @@ const translations = {
   nav_guide: {
     en: 'Guide Center',
     te: 'గైడ్ సెంటర్',
+    ta: 'வழிகாட்டி மையம்',
+    kn: 'ಮಾರ್ಗದರ್ಶಿ ಕೇಂದ್ರ',
     gu: 'માર્ગદર્શિકા કેન્દ્ર',
     hi: 'गाइड केंद्र',
     es: 'Centro de Guía',
@@ -104,6 +120,8 @@ const translations = {
   nav_calendar: {
     en: 'Academic Calendar',
     te: 'అకాడెమిక్ క్యాలెండర్',
+    ta: 'கல்வி காலಂಡர்',
+    kn: 'ಶೈಕ್ಷಣಿಕ ಕ್ಯಾಲೆಂಡರ್',
     gu: 'શૈક્ષણિક કેલેન્ડર',
     hi: 'शैक्षणिक कैलेंडर',
     es: 'Calendario Académico',
@@ -116,6 +134,8 @@ const translations = {
   nav_settings: {
     en: 'Settings',
     te: 'సెట్టింగులు',
+    ta: 'அமைப்புகள்',
+    kn: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
     gu: 'સેટિંગ્સ',
     hi: 'सेटिंग्स',
     es: 'Configuración',
@@ -128,6 +148,8 @@ const translations = {
   nav_landing: {
     en: 'Landing Page',
     te: 'హోమ్ పేజీ',
+    ta: 'முகப்புப்பக்கம்',
+    kn: 'ಮುಖಪುಟ',
     gu: 'હોમ પેજ',
     hi: 'होम पेज',
     es: 'Página de Inicio',
@@ -140,6 +162,8 @@ const translations = {
   nav_navigation: {
     en: 'Navigation',
     te: 'నావిగేషన్',
+    ta: 'வழிசெலுத்தல்',
+    kn: 'ನ್ಯಾವಿಗೇಷನ್',
     gu: 'નેવિગેશન',
     hi: 'नेविगेशन',
     es: 'Navegación',
@@ -154,6 +178,8 @@ const translations = {
   header_search_placeholder: {
     en: 'Search courses, guides, notices...',
     te: 'కోర్సులు, గైడ్లు, నోటీసులు వెతకండి...',
+    ta: 'படிப்புகள், வழிகாட்டிகள், அறிவிப்புகளைத் தேடுங்கள்...',
+    kn: 'ಕೋರ್ಸ್‌ಗಳು, ಮಾರ್ಗದರ್ಶಿಗಳು, ಸೂಚನೆಗಳನ್ನು ಹುಡುಕಿ...',
     gu: 'કોર્સ, ગાઈડ, નોટિસ શોધો...',
     hi: 'कोर्स, गाइड, नोटिस खोजें...',
     es: 'Buscar cursos, guías, avisos...',
@@ -166,6 +192,8 @@ const translations = {
   header_recent_bulletins: {
     en: 'Recent Bulletins',
     te: 'ఇటీవలి బులెటిన్లు',
+    ta: 'சமீபத்திய அறிவிப்புகள்',
+    kn: 'ಇತ್ತೀಚಿನ ಬುಲೆಟಿನ್‌ಗಳು',
     gu: 'તાજેતરના બુલેટિન',
     hi: 'हाल के बुलेटिन',
     es: 'Boletines Recientes',
@@ -178,6 +206,8 @@ const translations = {
   header_view_all: {
     en: 'View All',
     te: 'అన్నీ చూడండి',
+    ta: 'அனைத்தையும் காண்க',
+    kn: 'ಎಲ್ಲವನ್ನೂ ವೀಕ್ಷಿಸಿ',
     gu: 'બધા જુઓ',
     hi: 'सभी देखें',
     es: 'Ver Todo',
@@ -190,6 +220,8 @@ const translations = {
   header_account_settings: {
     en: 'Account Settings',
     te: 'ఖాతా సెట్టింగులు',
+    ta: 'கணக்கு அமைப்புகள்',
+    kn: 'ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
     gu: 'એકાઉન્ટ સેટિંગ્સ',
     hi: 'खाता सेटिंग्स',
     es: 'Configuración de Cuenta',
@@ -202,6 +234,8 @@ const translations = {
   header_my_dashboard: {
     en: 'My Role Dashboard',
     te: 'నా డాష్‌బోర్డ్',
+    ta: 'எனது பங்களிப்பு டாஷ்போர்டு',
+    kn: 'ನನ್ನ ಪಾತ್ರದ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
     gu: 'મારું ડેશબોર્ડ',
     hi: 'मेरा डैशबोर्ड',
     es: 'Mi Panel de Rol',
@@ -214,6 +248,8 @@ const translations = {
   header_sign_out: {
     en: 'Sign Out (End Session)',
     te: 'సైన్ అవుట్ (సెషన్ ముగించు)',
+    ta: 'வெளியேறு (அமர்வை முடிக்கவும்)',
+    kn: 'ಸೈನ್ ಔಟ್ (ಅಧಿವೇಶನ ಕೊನೆಗೊಳಿಸಿ)',
     gu: 'સાઈન આઉટ (સત્ર સમાપ્ત)',
     hi: 'साइन आउट (सत्र समाप्त करें)',
     es: 'Cerrar Sesión',
@@ -228,6 +264,8 @@ const translations = {
   login_title: {
     en: 'Welcome back',
     te: 'తిరిగి స్వాగతం',
+    ta: 'மீண்டும் வருக',
+    kn: 'ಮರಳಿ ಸ್ವಾಗತ',
     gu: 'પાછા સ્વાગત',
     hi: 'वापस स्वागत है',
     es: 'Bienvenido de nuevo',
@@ -240,6 +278,8 @@ const translations = {
   login_subtitle: {
     en: 'Sign in to your EduBridge University portal',
     te: 'మీ EduBridge యూనివర్సిటీ పోర్టల్‌కి సైన్ ఇన్ చేయండి',
+    ta: 'உங்கள் EduBridge பல்கலைக்கழக போர்ட்டலில் உள்நுழைக',
+    kn: 'ನಿಮ್ಮ EduBridge ವಿಶ್ವವಿದ್ಯಾಲಯ ಪೋರ್ಟಲ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ',
     gu: 'તમારા EduBridge યુનિવર્સિટી પોર્ટલ પર સાઈન ઇન કરો',
     hi: 'अपने EduBridge विश्वविद्यालय पोर्टल में साइन इन करें',
     es: 'Inicia sesión en tu portal universitario EduBridge',
@@ -252,6 +292,8 @@ const translations = {
   login_email_label: {
     en: 'University or Parent Email',
     te: 'యూనివర్సిటీ లేదా పేరెంట్ ఇమెయిల్',
+    ta: 'பல்கலைக்கழகம் அல்லது பெற்றோர் மின்னஞ்சல்',
+    kn: 'ವಿಶ್ವವಿದ್ಯಾಲಯ ಅಥವಾ ಪೋಷಕರ ಇಮೇಲ್',
     gu: 'યુનિવર્સિટી અથવા પેરેન્ટ ઇમેઇલ',
     hi: 'विश्वविद्यालय या अभिभावक ईमेल',
     es: 'Correo Universitario o de Padre',
@@ -264,6 +306,8 @@ const translations = {
   login_password_label: {
     en: 'Account Password',
     te: 'ఖాతా పాస్‌వర్డ్',
+    ta: 'கணக்கு கடவுச்சொல்',
+    kn: 'ಖಾತೆ ಪಾಸ್‌ವರ್ಡ್',
     gu: 'ખાતાનો પાસવર્ડ',
     hi: 'खाता पासवर्ड',
     es: 'Contraseña de Cuenta',
@@ -276,6 +320,8 @@ const translations = {
   login_forgot_password: {
     en: 'Forgot password?',
     te: 'పాస్‌వర్డ్ మర్చిపోయారా?',
+    ta: 'கடவுச்சொல் மறந்துவிட்டதா?',
+    kn: 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?',
     gu: 'પાસવર્ડ ભૂલ્યા?',
     hi: 'पासवर्ड भूल गए?',
     es: '¿Olvidaste tu contraseña?',
@@ -288,6 +334,8 @@ const translations = {
   login_btn_password: {
     en: 'Sign In with Password',
     te: 'పాస్‌వర్డ్‌తో సైన్ ఇన్',
+    ta: 'கடவுச்சொல் மூலம் உள்நுழைக',
+    kn: 'ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ',
     gu: 'પાસવર્ડ સાથે સાઈન ઇન',
     hi: 'पासवर्ड से साइन इन',
     es: 'Iniciar Sesión con Contraseña',
@@ -300,6 +348,8 @@ const translations = {
   login_no_account: {
     en: "Don't have an account yet?",
     te: 'ఇంకా ఖాతా లేదా?',
+    ta: 'இன்னும் கணக்கு இல்லையா?',
+    kn: 'ಇನ್ನೂ ಖಾತೆ ಇಲ್ಲವೇ?',
     gu: 'હજી ખાતું નથી?',
     hi: 'अभी तक खाता नहीं है?',
     es: '¿Aún no tienes cuenta?',
@@ -312,6 +362,8 @@ const translations = {
   login_create_account: {
     en: 'Create University Account',
     te: 'యూనివర్సిటీ ఖాతా తయారు చేయండి',
+    ta: 'பல்கலைக்கழக கணக்கை உருவாக்கவும்',
+    kn: 'ವಿಶ್ವವಿದ್ಯಾಲಯ ಖಾತೆಯನ್ನು ರಚಿಸಿ',
     gu: 'યુનિવર્સિટી એકાઉન્ટ બનાવો',
     hi: 'विश्वविद्यालय खाता बनाएं',
     es: 'Crear Cuenta Universitaria',
@@ -324,6 +376,8 @@ const translations = {
   login_password_tab: {
     en: 'Password Login',
     te: 'పాస్‌వర్డ్ లాగిన్',
+    ta: 'கடவுச்சொல் உள்நுழைவு',
+    kn: 'ಪಾಸ್‌ವರ್ಡ್ ಲಾಗಿನ್',
     gu: 'પાસવર્ડ લૉગિન',
     hi: 'पासवर्ड लॉगिन',
     es: 'Inicio con Contraseña',
@@ -336,6 +390,8 @@ const translations = {
   login_otp_tab: {
     en: 'Email OTP Login',
     te: 'ఇమెయిల్ OTP లాగిన్',
+    ta: 'மின்னஞ்சல் OTP உள்நுழைவு',
+    kn: 'ಇಮೇಲ್ OTP ಲಾಗಿನ್',
     gu: 'ઇ-મેઇલ OTP લૉગિન',
     hi: 'ईमेल OTP लॉगिन',
     es: 'Inicio con OTP por Email',
@@ -350,6 +406,8 @@ const translations = {
   dash_good_morning: {
     en: 'Good morning',
     te: 'శుభోదయం',
+    ta: 'காலை வணக்கம்',
+    kn: 'ಶುಭೋದಯ',
     gu: 'સુપ્રભાત',
     hi: 'सुप्रभात',
     es: 'Buenos días',
@@ -362,6 +420,8 @@ const translations = {
   dash_good_afternoon: {
     en: 'Good afternoon',
     te: 'శుభ మధ్యాహ్నం',
+    ta: 'மதிய வணக்கம்',
+    kn: 'ಶುಭ ಮಧ್ಯಾಹ್ನ',
     gu: 'શુભ બપોર',
     hi: 'शुभ दोपहर',
     es: 'Buenas tardes',
@@ -374,6 +434,8 @@ const translations = {
   dash_good_evening: {
     en: 'Good evening',
     te: 'శుభ సాయంత్రం',
+    ta: 'மாலை வணக்கம்',
+    kn: 'ಶುಭ ಸಂಜೆ',
     gu: 'શુભ સાંજ',
     hi: 'शुभ संध्या',
     es: 'Buenas noches',
@@ -386,6 +448,8 @@ const translations = {
   dash_attendance: {
     en: 'Attendance',
     te: 'హాజరు',
+    ta: 'வருகை',
+    kn: 'ಹಾಜರಾತಿ',
     gu: 'હાજરી',
     hi: 'उपस्थिति',
     es: 'Asistencia',
@@ -398,6 +462,8 @@ const translations = {
   dash_pending_assignments: {
     en: 'Pending Assignments',
     te: 'పెండింగ్ అసైన్మెంట్లు',
+    ta: 'நிலுவையில் உள்ள பணிகள்',
+    kn: 'ಬಾಕಿ ಇರುವ ನಿಯೋಜನೆಗಳು',
     gu: 'બાકી સોંપણીઓ',
     hi: 'लंबित असाइनमेंट',
     es: 'Tareas Pendientes',
@@ -410,6 +476,8 @@ const translations = {
   dash_active_courses: {
     en: 'Active Courses',
     te: 'క్రియాశీల కోర్సులు',
+    ta: 'செயலில் உள்ள படிப்புகள்',
+    kn: 'ಸಕ್ರಿಯ ಕೋರ್ಸ್‌ಗಳು',
     gu: 'સક્રિય કોર્સ',
     hi: 'सक्रिय पाठ्यक्रम',
     es: 'Cursos Activos',
@@ -422,6 +490,8 @@ const translations = {
   dash_upcoming_meetings: {
     en: 'Upcoming Meetings',
     te: 'రాబోయే సమావేశాలు',
+    ta: 'வரவிருக்கும் கூட்டங்கள்',
+    kn: 'ಮುಂಬರುವ ಸಭೆಗಳು',
     gu: 'આગામી બેઠકો',
     hi: 'आगामी बैठकें',
     es: 'Próximas Reuniones',
@@ -434,6 +504,8 @@ const translations = {
   dash_quick_actions: {
     en: 'Quick Actions',
     te: 'త్వరిత చర్యలు',
+    ta: 'விரைவு நடவடிக்கைகள்',
+    kn: 'ತ್ವರಿತ ಕ್ರಮಗಳು',
     gu: 'ઝડપી ક્રિયાઓ',
     hi: 'त्वरित क्रियाएं',
     es: 'Acciones Rápidas',
@@ -446,6 +518,8 @@ const translations = {
   dash_recent_notices: {
     en: 'Recent Notices',
     te: 'ఇటీవలి నోటీసులు',
+    ta: 'சமீபத்திய அறிவிப்புகள்',
+    kn: 'ಇತ್ತೀಚಿನ ಸೂಚನೆಗಳು',
     gu: 'તાજેતરની સૂચનાઓ',
     hi: 'हाल के नोटिस',
     es: 'Avisos Recientes',
@@ -458,6 +532,8 @@ const translations = {
   dash_my_courses: {
     en: 'My Courses',
     te: 'నా కోర్సులు',
+    ta: 'எனது படிப்புகள்',
+    kn: 'ನನ್ನ ಕೋರ್ಸ್‌ಗಳು',
     gu: 'મારા કોર્સ',
     hi: 'मेरे पाठ्यक्रम',
     es: 'Mis Cursos',
@@ -470,6 +546,8 @@ const translations = {
   dash_view_all: {
     en: 'View All',
     te: 'అన్నీ చూడండి',
+    ta: 'அனைத்தையும் காண்க',
+    kn: 'ಎಲ್ಲವನ್ನೂ ವೀಕ್ಷಿಸಿ',
     gu: 'બધા જુઓ',
     hi: 'सभी देखें',
     es: 'Ver Todo',
@@ -484,6 +562,8 @@ const translations = {
   att_title: {
     en: 'Attendance Analytics & Leave',
     te: 'హాజరు విశ్లేషణలు & లీవు',
+    ta: 'வருகை பகுப்பாய்வு மற்றும் விடுப்பு',
+    kn: 'ಹಾಜರಾತಿ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ರಜೆ',
     gu: 'હાજરી વિશ્લેષણ અને રજા',
     hi: 'उपस्थिति विश्लेषण और अवकाश',
     es: 'Análisis de Asistencia y Permisos',
@@ -496,6 +576,8 @@ const translations = {
   att_overall: {
     en: 'Overall Attendance',
     te: 'మొత్తం హాజరు',
+    ta: 'ஒட்டுமொத்த வருகை',
+    kn: 'ಒಟ್ಟಾರೆ ಹಾಜರಾತಿ',
     gu: 'કુલ હાજરી',
     hi: 'कुल उपस्थिति',
     es: 'Asistencia General',
@@ -508,6 +590,8 @@ const translations = {
   att_present: {
     en: 'Present',
     te: 'హాజరు',
+    ta: 'வருகை தந்தார்',
+    kn: 'ಹಾಜರು',
     gu: 'હાજર',
     hi: 'उपस्थित',
     es: 'Presente',
@@ -520,6 +604,8 @@ const translations = {
   att_absent: {
     en: 'Absent',
     te: 'గైర్హాజరు',
+    ta: 'வரவில்லை',
+    kn: 'ಗೈರುಹಾಜರು',
     gu: 'ગેરહાજર',
     hi: 'अनुपस्थित',
     es: 'Ausente',
@@ -532,6 +618,8 @@ const translations = {
   att_leave: {
     en: 'Leave',
     te: 'లీవు',
+    ta: 'விடுப்பு',
+    kn: 'ರಜೆ',
     gu: 'રજા',
     hi: 'अवकाश',
     es: 'Permiso',
@@ -544,6 +632,8 @@ const translations = {
   att_apply_leave: {
     en: 'Apply for Leave',
     te: 'లీవు కోసం దరఖాస్తు',
+    ta: 'விடுப்புக்கு விண்ணப்பிக்கவும்',
+    kn: 'ರಜೆಗಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ',
     gu: 'રજા માટે અરજી',
     hi: 'अवकाश के लिए आवेदन',
     es: 'Solicitar Permiso',
@@ -558,6 +648,8 @@ const translations = {
   acad_title: {
     en: 'Academic Progress & Grades',
     te: 'అకాడెమిక్ పురోగతి & గ్రేడ్లు',
+    ta: 'கல்வி முன்னேற்றம் மற்றும் தரங்கள்',
+    kn: 'ಶೈಕ್ಷಣಿಕ ಪ್ರಗತಿ ಮತ್ತು ಶ್ರೇಣಿಗಳು',
     gu: 'શૈક્ષણિક પ્રગતિ અને ગ્રેડ',
     hi: 'शैक्षणिक प्रगति और ग्रेड',
     es: 'Progreso Académico y Calificaciones',
@@ -570,6 +662,8 @@ const translations = {
   acad_cgpa: {
     en: 'Current CGPA',
     te: 'ప్రస్తుత CGPA',
+    ta: 'தற்போதைய CGPA',
+    kn: 'ಪ್ರಸ್ತುತ CGPA',
     gu: 'વર્તમાન CGPA',
     hi: 'वर्तमान CGPA',
     es: 'CGPA Actual',
@@ -582,6 +676,8 @@ const translations = {
   acad_semester: {
     en: 'Semester',
     te: 'సెమిస్టర్',
+    ta: 'செமஸ்டர்',
+    kn: 'ಸೆಮಿಸ್ಟರ್',
     gu: 'સેમેસ્ટર',
     hi: 'सेमेस्टर',
     es: 'Semestre',
@@ -594,6 +690,8 @@ const translations = {
   acad_grade: {
     en: 'Grade',
     te: 'గ్రేడ్',
+    ta: 'தரம்',
+    kn: 'ಗ್ರೇಡ್',
     gu: 'ગ્રેડ',
     hi: 'ग्रेड',
     es: 'Calificación',
@@ -608,6 +706,8 @@ const translations = {
   asgn_title: {
     en: 'Coursework & Assignments',
     te: 'కోర్స్‌వర్క్ & అసైన్మెంట్లు',
+    ta: 'பாடத்திட்ட வேலை மற்றும் பணிகள்',
+    kn: 'ಕೋರ್ಸ್‌ವರ್ಕ್ ಮತ್ತು ನಿಯೋಜನೆಗಳು',
     gu: 'કોર્સ વર્ક અને સોંપણીઓ',
     hi: 'कोर्सवर्क और असाइनमेंट',
     es: 'Trabajo del Curso y Tareas',
@@ -620,6 +720,8 @@ const translations = {
   asgn_pending: {
     en: 'Pending Deadlines',
     te: 'పెండింగ్ గడువులు',
+    ta: 'நிலுவையில் உள்ள காலக்கெடு',
+    kn: 'ಬಾಕಿ ಇರುವ ಗಡುವುಗಳು',
     gu: 'બાકી સમયમર્યાદા',
     hi: 'लंबित समय सीमाएं',
     es: 'Plazos Pendientes',
@@ -632,6 +734,8 @@ const translations = {
   asgn_submit: {
     en: 'Submit',
     te: 'సమర్పించు',
+    ta: 'சமர்ப்பிக்கவும்',
+    kn: 'ಸಲ್ಲಿಸಿ',
     gu: 'સબમિટ',
     hi: 'जमा करें',
     es: 'Enviar',
@@ -644,6 +748,8 @@ const translations = {
   asgn_due: {
     en: 'Due',
     te: 'గడువు',
+    ta: 'கடைசி தேதி',
+    kn: 'ಕೊನೆಯ ದಿನಾಂಕ',
     gu: 'છેલ્લી તારીખ',
     hi: 'अंतिम तिथि',
     es: 'Fecha Límite',
@@ -656,6 +762,8 @@ const translations = {
   asgn_all: {
     en: 'All Coursework',
     te: 'అన్ని కోర్స్‌వర్క్',
+    ta: 'அனைத்து பாடப்பணிகள்',
+    kn: 'ಎಲ್ಲಾ ಕೋರ್ಸ್‌ವರ್ಕ್',
     gu: 'તમામ કોર્સ વર્ક',
     hi: 'सभी कोर्सवर्क',
     es: 'Todo el Trabajo',
@@ -668,6 +776,8 @@ const translations = {
   asgn_graded: {
     en: 'Graded & Evaluated',
     te: 'గ్రేడ్ చేయబడ్డది',
+    ta: 'மதிப்பிடப்பட்டது',
+    kn: 'ಶ್ರೇಣೀಕೃತ ಮತ್ತು ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗಿದೆ',
     gu: 'ગ્રેડ અને મૂલ્યાંકિત',
     hi: 'ग्रेड और मूल्यांकित',
     es: 'Calificado y Evaluado',
@@ -682,6 +792,8 @@ const translations = {
   notice_title: {
     en: 'University Notices & Circulars',
     te: 'యూనివర్సిటీ నోటీసులు & సర్క్యులర్లు',
+    ta: 'பல்கலைக்கழக அறிவிப்புகள் மற்றும் சுற்றறிக்கைகள்',
+    kn: 'ವಿಶ್ವವಿದ್ಯಾಲಯದ ಸೂಚನೆಗಳು ಮತ್ತು ಸುತ್ತೋಲೆಗಳು',
     gu: 'યુનિવર્સિટી સૂચનાઓ અને પરિપત્રો',
     hi: 'विश्वविद्यालय नोटिस और परिपत्र',
     es: 'Avisos y Circulares Universitarios',
@@ -694,6 +806,8 @@ const translations = {
   notice_all: {
     en: 'All Notices',
     te: 'అన్ని నోటీసులు',
+    ta: 'அனைத்து அறிவிப்புகள்',
+    kn: 'ಎಲ್ಲಾ ಸೂಚನೆಗಳು',
     gu: 'તમામ સૂચનાઓ',
     hi: 'सभी नोटिस',
     es: 'Todos los Avisos',
@@ -706,6 +820,8 @@ const translations = {
   notice_urgent: {
     en: 'Urgent',
     te: 'అత్యవసర',
+    ta: 'அவசரம்',
+    kn: 'ತುರ್ತು',
     gu: 'તાકીદ',
     hi: 'अत्यावश्यक',
     es: 'Urgente',
@@ -718,6 +834,8 @@ const translations = {
   notice_read_more: {
     en: 'Read More',
     te: 'మరింత చదవండి',
+    ta: 'மேலும் வாசிக்க',
+    kn: 'ಇನ್ನಷ್ಟು ಓದಿ',
     gu: 'વધુ વાંચો',
     hi: 'और पढ़ें',
     es: 'Leer Más',
@@ -732,6 +850,8 @@ const translations = {
   meet_title: {
     en: 'Academic Conferences & Advising',
     te: 'అకాడెమిక్ సమావేశాలు & సలహాలు',
+    ta: 'கல்வி மாநாடுகள் மற்றும் ஆலோசனை',
+    kn: 'ಶೈಕ್ಷಣಿಕ ಸಮ್ಮೇಳನಗಳು ಮತ್ತು ಸಲಹೆ',
     gu: 'શૈક્ષણિક પરિષદો અને સલાહ',
     hi: 'शैक्षणिक सम्मेलन और सलाह',
     es: 'Conferencias Académicas y Asesorías',
@@ -744,6 +864,8 @@ const translations = {
   meet_schedule: {
     en: 'Schedule Meeting',
     te: 'సమావేశం షెడ్యూల్ చేయండి',
+    ta: 'கூட்டத்தை திட்டமிடுங்கள்',
+    kn: 'ಸಭೆಯನ್ನು ನಿಗದಿಪಡಿಸಿ',
     gu: 'મીટિંગ ગોઠવો',
     hi: 'बैठक निर्धारित करें',
     es: 'Programar Reunión',
@@ -756,6 +878,8 @@ const translations = {
   meet_join: {
     en: 'Join Meeting',
     te: 'సమావేశంలో చేరండి',
+    ta: 'கூட்டத்தில் இணையுங்கள்',
+    kn: 'ಸಭೆಗೆ ಸೇರಿ',
     gu: 'મીટિંગ જોઈન કરો',
     hi: 'बैठक में शामिल हों',
     es: 'Unirse a la Reunión',
@@ -768,6 +892,8 @@ const translations = {
   meet_upcoming: {
     en: 'Upcoming',
     te: 'రాబోయే',
+    ta: 'வரவிருக்கும்',
+    kn: 'ಮುಂಬರುವ',
     gu: 'આગામી',
     hi: 'आगामी',
     es: 'Próximo',
@@ -780,6 +906,8 @@ const translations = {
   meet_past: {
     en: 'Past Meetings',
     te: 'గత సమావేశాలు',
+    ta: 'கடந்த கால கூட்டங்கள்',
+    kn: 'ಹಿಂದಿನ ಸಭೆಗಳು',
     gu: 'ભૂતકાળની બેઠકો',
     hi: 'पिछली बैठकें',
     es: 'Reuniones Pasadas',
@@ -794,6 +922,8 @@ const translations = {
   settings_title: {
     en: 'Platform & Account Settings',
     te: 'ప్లాట్‌ఫామ్ & ఖాతా సెట్టింగులు',
+    ta: 'தளம் மற்றும் கணக்கு அமைப்புகள்',
+    kn: 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
     gu: 'પ્લેટફોર્મ અને ખાતા સેટિંગ્સ',
     hi: 'प्लेटफ़ॉर्म और खाता सेटिंग्स',
     es: 'Configuración de Plataforma y Cuenta',
@@ -806,6 +936,8 @@ const translations = {
   settings_language: {
     en: 'Language & Region',
     te: 'భాష & ప్రాంతం',
+    ta: 'மொழி மற்றும் பிராந்தியம்',
+    kn: 'ಭಾಷೆ ಮತ್ತು ಪ್ರದೇಶ',
     gu: 'ભાષા અને પ્રદેશ',
     hi: 'भाषा और क्षेत्र',
     es: 'Idioma y Región',
@@ -818,6 +950,8 @@ const translations = {
   settings_preferred_language: {
     en: 'Preferred Interface Language',
     te: 'ఇష్టమైన ఇంటర్‌ఫేస్ భాష',
+    ta: 'விருப்பமான இடைமுக மொழி',
+    kn: 'ಆದ್ಯತೆಯ ಇಂಟರ್ಫೇಸ್ ಭಾಷೆ',
     gu: 'પ્રિય ઈન્ટરફેસ ભાષા',
     hi: 'पसंदीदा इंटरफ़ेस भाषा',
     es: 'Idioma de Interfaz Preferido',
@@ -830,6 +964,8 @@ const translations = {
   settings_save: {
     en: 'Save Preferences',
     te: 'ప్రాధాన్యతలు సేవ్ చేయండి',
+    ta: 'விருப்பங்களைச் சேமிக்கவும்',
+    kn: 'ಆದ್ಯತೆಗಳನ್ನು ಉಳಿಸಿ',
     gu: 'પ્રાધાન્યો સાચવો',
     hi: 'प्राथमिकताएं सहेजें',
     es: 'Guardar Preferencias',
@@ -842,6 +978,8 @@ const translations = {
   settings_saved: {
     en: 'Preferences saved!',
     te: 'ప్రాధాన్యతలు సేవ్ అయ్యాయి!',
+    ta: 'விருப்பங்கள் சேமிக்கப்பட்டன!',
+    kn: 'ಆದ್ಯತೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ!',
     gu: 'પ્રાધાન્યો સચવાઈ!',
     hi: 'प्राथमिकताएं सहेज ली गई!',
     es: '¡Preferencias guardadas!',
@@ -854,6 +992,8 @@ const translations = {
   settings_notifications: {
     en: 'Notifications',
     te: 'నోటిఫికేషన్లు',
+    ta: 'அறிவிப்புகள்',
+    kn: 'ಅಧಿಸೂಚನೆಗಳು',
     gu: 'સૂચનાઓ',
     hi: 'सूचनाएं',
     es: 'Notificaciones',
@@ -866,6 +1006,8 @@ const translations = {
   settings_privacy: {
     en: 'Privacy & Security',
     te: 'గోప్యత & భద్రత',
+    ta: 'தனியுரிமை மற்றும் பாதுகாப்பு',
+    kn: 'ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ',
     gu: 'ગોપનીયતા અને સુરક્ષા',
     hi: 'गोपनीयता और सुरक्षा',
     es: 'Privacidad y Seguridad',
@@ -878,6 +1020,8 @@ const translations = {
   settings_email_alerts: {
     en: 'Email Alerts',
     te: 'ఇమెయిల్ హెచ్చరికలు',
+    ta: 'மின்னஞ்சல் விழிப்பூட்டல்கள்',
+    kn: 'ಇಮೇಲ್ ಎಚ್ಚರಿಕೆಗಳು',
     gu: 'ઈ-મેઇલ ચેતવણીઓ',
     hi: 'ईमेल सूचनाएं',
     es: 'Alertas por Correo',
@@ -890,6 +1034,8 @@ const translations = {
   settings_sms_alerts: {
     en: 'SMS Alerts',
     te: 'SMS హెచ్చరికలు',
+    ta: 'SMS விழிப்பூட்டல்கள்',
+    kn: 'SMS ಎಚ್ಚರಿಕೆಗಳು',
     gu: 'SMS ચેતવણીઓ',
     hi: 'SMS सूचनाएं',
     es: 'Alertas SMS',
@@ -904,6 +1050,8 @@ const translations = {
   guide_title: {
     en: 'Contextual Guide Center',
     te: 'సందర్భోచిత గైడ్ సెంటర్',
+    ta: 'சூழல் வழிகாட்டி மையம்',
+    kn: 'ಸನ್ನಿವೇಶ ಮಾರ್ಗದರ್ಶಿ ಕೇಂದ್ರ',
     gu: 'સંદર્ભ માર્ગદર્શિકા કેન્દ્ર',
     hi: 'प्रासंगिक गाइड केंद्र',
     es: 'Centro de Guía Contextual',
@@ -916,6 +1064,8 @@ const translations = {
   guide_search: {
     en: 'Search guides...',
     te: 'గైడ్లు వెతకండి...',
+    ta: 'வழிகாட்டிகளைத் தேடுங்கள்...',
+    kn: 'ಮಾರ್ಗದರ್ಶಿಗಳನ್ನು ಹುಡುಕಿ...',
     gu: 'માર્ગદર્શિકાઓ શોધો...',
     hi: 'गाइड खोजें...',
     es: 'Buscar guías...',
@@ -930,6 +1080,8 @@ const translations = {
   cal_title: {
     en: 'Academic Calendar',
     te: 'అకాడెమిక్ క్యాలెండర్',
+    ta: 'கல்வி காலண்டர்',
+    kn: 'ಶೈಕ್ಷಣಿಕ ಕ್ಯಾಲೆಂಡರ್',
     gu: 'શૈક્ષણિક કેલેન્ડર',
     hi: 'शैक्षणिक कैलेंडर',
     es: 'Calendario Académico',
@@ -942,6 +1094,8 @@ const translations = {
   cal_exam: {
     en: 'Exams',
     te: 'పరీక్షలు',
+    ta: 'தேர்வுகள்',
+    kn: 'ಪರೀಕ್ಷೆಗಳು',
     gu: 'પરીક્ષાઓ',
     hi: 'परीक्षाएं',
     es: 'Exámenes',
@@ -954,6 +1108,8 @@ const translations = {
   cal_holiday: {
     en: 'Holiday',
     te: 'సెలవు',
+    ta: 'விடுமுறை',
+    kn: 'ರಜಾದಿನ',
     gu: 'રજા',
     hi: 'अवकाश',
     es: 'Festivo',
@@ -966,6 +1122,8 @@ const translations = {
   cal_event: {
     en: 'Event',
     te: 'ఈవెంట్',
+    ta: 'நிகழ்வு',
+    kn: 'ಕಾರ್ಯಕ್ರಮ',
     gu: 'ઇવેન્ટ',
     hi: 'आयोजन',
     es: 'Evento',
@@ -980,6 +1138,8 @@ const translations = {
   common_loading: {
     en: 'Loading...',
     te: 'లోడవుతోంది...',
+    ta: 'ஏற்றுகிறது...',
+    kn: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
     gu: 'લોડ થઈ રહ્યું છે...',
     hi: 'लोड हो रहा है...',
     es: 'Cargando...',
@@ -992,6 +1152,8 @@ const translations = {
   common_save: {
     en: 'Save',
     te: 'సేవ్ చేయండి',
+    ta: 'சேமி',
+    kn: 'ಉಳಿಸಿ',
     gu: 'સાચવો',
     hi: 'सहेजें',
     es: 'Guardar',
@@ -1004,6 +1166,8 @@ const translations = {
   common_cancel: {
     en: 'Cancel',
     te: 'రద్దు',
+    ta: 'ரத்துசெய்',
+    kn: 'ರದ್ದುಮಾಡಿ',
     gu: 'રદ કરો',
     hi: 'रद्द करें',
     es: 'Cancelar',
@@ -1016,6 +1180,8 @@ const translations = {
   common_close: {
     en: 'Close',
     te: 'మూసివేయండి',
+    ta: 'மூடு',
+    kn: 'ಮುಚ್ಚಿ',
     gu: 'બંધ કરો',
     hi: 'बंद करें',
     es: 'Cerrar',
@@ -1028,6 +1194,8 @@ const translations = {
   common_search: {
     en: 'Search',
     te: 'వెతకండి',
+    ta: 'தேடு',
+    kn: 'ಹುಡುಕಿ',
     gu: 'શોધ',
     hi: 'खोज',
     es: 'Buscar',
@@ -1040,6 +1208,8 @@ const translations = {
   common_edit: {
     en: 'Edit',
     te: 'సవరించు',
+    ta: 'திருத்து',
+    kn: 'ಸಂಪಾದಿಸಿ',
     gu: 'સંપાદित કરો',
     hi: 'संपादित करें',
     es: 'Editar',
@@ -1052,6 +1222,8 @@ const translations = {
   common_delete: {
     en: 'Delete',
     te: 'తొలగించు',
+    ta: 'நீக்கு',
+    kn: 'ಅಳಿಸಿ',
     gu: 'કાઢી નાખો',
     hi: 'हटाएं',
     es: 'Eliminar',
@@ -1064,6 +1236,8 @@ const translations = {
   common_yes: {
     en: 'Yes',
     te: 'అవును',
+    ta: 'ஆம்',
+    kn: 'ಹೌದು',
     gu: 'હા',
     hi: 'हाँ',
     es: 'Sí',
@@ -1076,6 +1250,8 @@ const translations = {
   common_no: {
     en: 'No',
     te: 'లేదు',
+    ta: 'இல்லை',
+    kn: 'ಇಲ್ಲ',
     gu: 'ના',
     hi: 'नहीं',
     es: 'No',
@@ -1088,6 +1264,8 @@ const translations = {
   common_status: {
     en: 'Status',
     te: 'స్థితి',
+    ta: 'நிலை',
+    kn: 'ಸ್ಥಿತಿ',
     gu: 'સ્થિતિ',
     hi: 'स्थिति',
     es: 'Estado',
@@ -1100,6 +1278,8 @@ const translations = {
   common_pending: {
     en: 'Pending',
     te: 'పెండింగ్',
+    ta: 'நிலுவையில்',
+    kn: 'ಬಾಕಿ',
     gu: 'બાકી',
     hi: 'लंबित',
     es: 'Pendiente',
@@ -1112,6 +1292,8 @@ const translations = {
   common_completed: {
     en: 'Completed',
     te: 'పూర్తయింది',
+    ta: 'முடிந்தது',
+    kn: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
     gu: 'પૂર્ણ',
     hi: 'पूर्ण',
     es: 'Completado',
@@ -1124,6 +1306,8 @@ const translations = {
   common_credits: {
     en: 'Credits',
     te: 'క్రెడిట్లు',
+    ta: 'மதிப்பெண் வரவுகள்',
+    kn: 'ಕ್ರೆಡಿಟ್‌ಗಳು',
     gu: 'ક્રેડિટ',
     hi: 'क्रेडिट',
     es: 'Créditos',
@@ -1136,6 +1320,8 @@ const translations = {
   common_faculty: {
     en: 'Faculty',
     te: 'అధ్యాపకులు',
+    ta: 'ஆசிரியர்கள்',
+    kn: 'ಅಧ್ಯಾಪಕರು',
     gu: 'ફેકલ્ટી',
     hi: 'संकाय',
     es: 'Facultad',
@@ -1148,6 +1334,8 @@ const translations = {
   common_student: {
     en: 'Student',
     te: 'విద్యార్థి',
+    ta: 'மாணவர்',
+    kn: 'ವಿದ್ಯಾರ್ಥಿ',
     gu: 'વિદ્યાર્થી',
     hi: 'छात्र',
     es: 'Estudiante',
@@ -1160,6 +1348,8 @@ const translations = {
   common_teacher: {
     en: 'Teacher',
     te: 'ఉపాధ్యాయుడు',
+    ta: 'ஆசிரியர்',
+    kn: 'ಶಿಕ್ಷಕ',
     gu: 'શિક્ષક',
     hi: 'शिक्षक',
     es: 'Profesor',
@@ -1172,6 +1362,8 @@ const translations = {
   common_parent: {
     en: 'Parent',
     te: 'తల్లిదండ్రులు',
+    ta: 'பெற்றோர்',
+    kn: 'ಪೋಷಕರು',
     gu: 'વાલી',
     hi: 'अभिभावक',
     es: 'Padre/Madre',
@@ -1184,6 +1376,8 @@ const translations = {
   common_admin: {
     en: 'Admin',
     te: 'అడ్మిన్',
+    ta: 'நிர்வாகி',
+    kn: 'ನಿರ್ವಾಹಕರು',
     gu: 'વહીવટ',
     hi: 'व्यवस्थापक',
     es: 'Administrador',
@@ -1196,6 +1390,8 @@ const translations = {
   common_language: {
     en: 'Language',
     te: 'భాష',
+    ta: 'மொழி',
+    kn: 'ಭಾಷೆ',
     gu: 'ભાષા',
     hi: 'भाषा',
     es: 'Idioma',
@@ -1208,6 +1404,8 @@ const translations = {
   common_select_language: {
     en: 'Select Language',
     te: 'భాషను ఎంచుకోండి',
+    ta: 'மொழியைத் தேர்ந்தெடுக்கவும்',
+    kn: 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
     gu: 'ભાષા પસંદ કરો',
     hi: 'भाषा चुनें',
     es: 'Seleccionar Idioma',
@@ -1220,6 +1418,8 @@ const translations = {
   common_role: {
     en: 'Role',
     te: 'పాత్ర',
+    ta: 'பங்கு',
+    kn: 'ಪಾತ್ರ',
     gu: 'ભૂમિકા',
     hi: 'भूमिका',
     es: 'Rol',
@@ -1232,6 +1432,8 @@ const translations = {
   common_dashboard: {
     en: 'Dashboard',
     te: 'డాష్‌బోర్డ్',
+    ta: 'டாஷ்போர்டு',
+    kn: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
     gu: 'ડેશબોર્ড',
     hi: 'डैशबोर्ड',
     es: 'Panel',
@@ -1244,6 +1446,8 @@ const translations = {
   common_profile: {
     en: 'Profile',
     te: 'ప్రొఫైల్',
+    ta: 'சுயவிவரம்',
+    kn: 'ಪ್ರೊಫೈಲ್',
     gu: 'પ્રોફાઇલ',
     hi: 'प्रोफ़ाइल',
     es: 'Perfil',
