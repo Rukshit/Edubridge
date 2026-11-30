@@ -30,10 +30,12 @@ import {
   SAMPLE_DEPARTMENTS,
 } from '../../data/sampleUsers';
 import { Modal } from '../../components/ui/Modal';
+import { useLanguage } from '../../context/LanguageContext';
 import { adminService, parentStudentService } from '../../lib/supabaseClient';
 import { useAuth } from '../../context/AuthContext';
 
 export function AdminDashboard() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const { user: currentUser } = useAuth();
   const metrics = SAMPLE_ADMIN_METRICS;
@@ -321,11 +323,11 @@ export function AdminDashboard() {
               onChange={(e) => setRoleFilter(e.target.value)}
               className="text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer"
             >
-              <option value="ALL">All Roles</option>
-              <option value="student">Students</option>
-              <option value="teacher">Faculty</option>
-              <option value="parent">Parents</option>
-              <option value="admin">Administrators</option>
+              <option value="ALL">{t('All Roles')}</option>
+              <option value="student">{t('Students')}</option>
+              <option value="teacher">{t('Faculty')}</option>
+              <option value="parent">{t('Parents')}</option>
+              <option value="admin">{t('Administrators')}</option>
             </select>
           </div>
         </CardHeader>
@@ -334,12 +336,12 @@ export function AdminDashboard() {
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-mono text-[11px] uppercase border-b border-slate-200">
               <tr>
-                <th className="py-3 px-4">User</th>
-                <th className="py-3 px-4">Role</th>
-                <th className="py-3 px-4">Department / Affiliation</th>
-                <th className="py-3 px-4">Account Status</th>
+                <th className="py-3 px-4">{t('User')}</th>
+                <th className="py-3 px-4">{t('Role')}</th>
+                <th className="py-3 px-4">{t('Department / Affiliation')}</th>
+                <th className="py-3 px-4">{t('Account Status')}</th>
                 <th className="py-3 px-4">Language</th>
-                <th className="py-3 px-4 text-right">Administrative Actions</th>
+                <th className="py-3 px-4 text-right">{t('Administrative Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

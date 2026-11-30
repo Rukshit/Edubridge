@@ -37,7 +37,7 @@ import { parentStudentService } from '../../lib/supabaseClient';
 export function ParentDashboard() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
 
   const [linkModalOpen, setLinkModalOpen] = useState(false);
   const [rollNoInput, setRollNoInput] = useState('');
@@ -114,10 +114,10 @@ export function ParentDashboard() {
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-medium text-purple-300 bg-purple-950/80 border border-purple-700/60 px-2.5 py-1 rounded-full uppercase tracking-wider">
-                Parent & Guardian Portal (SRS FR-21)
+                {t("Parent & Guardian Portal (SRS FR-21)")}
               </span>
               <span className="text-xs font-mono text-slate-300">
-                Preferred Language: {parentLang.toUpperCase()}
+                {t("Preferred Language:")} {parentLang.toUpperCase()}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-heading">
@@ -133,7 +133,7 @@ export function ParentDashboard() {
             <div className="text-xs text-purple-200 flex items-center gap-2 pt-1 font-mono">
               <Globe className="w-3.5 h-3.5" />
               <span>
-                Simultaneous translation enabled for messages and official announcements.
+                {t("Simultaneous translation enabled for messages and official announcements.")}
               </span>
             </div>
           </div>
@@ -219,13 +219,13 @@ export function ParentDashboard() {
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
                 <span className="flex items-center gap-2">
                   <MessageSquareShare className="w-4 h-4 text-purple-600" />
-                  Tri-Party Room Update (With Academic Advisor)
+                  {t("Tri-Party Room Update (With Academic Advisor)")}
                 </span>
                 <Link
                   to="/app/communication/std-101"
                   className="text-xs font-medium text-purple-600 hover:underline font-sans"
                 >
-                  Enter Room &rarr;
+                  {t("Enter Room")} &rarr;
                 </Link>
               </CardTitle>
             </CardHeader>
@@ -233,15 +233,15 @@ export function ParentDashboard() {
               <div className="p-3.5 rounded-xl bg-purple-50/40 border border-purple-100 text-xs space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-slate-500">
                   <span className="font-bold text-slate-800">
-                    Dr. Sarah Jenkins (Advisor)
+                    {t("Dr. Sarah Jenkins (Advisor)")}
                   </span>
-                  <span className="font-mono">Today at 09:30</span>
+                  <span className="font-mono">{t("Today at 09:30")}</span>
                 </div>
                 <p className="text-slate-800 leading-relaxed">
-                  "I scheduled our upcoming Tri-Party Academic Review for October 22 at 15:30. Simultaneous translation will be active on the call. Please confirm if that slot works for both of you."
+                  `"${t('I scheduled our upcoming Tri-Party Academic Review for October 22 at 15:30. Simultaneous translation will be active on the call. Please confirm if that slot works for both of you.')}"`
                 </p>
                 <div className="pt-1 text-[11px] text-purple-700 font-mono">
-                  Translated into preferred language • Verified Advisor Message
+                  {t("Translated into preferred language • Verified Advisor Message")}
                 </div>
               </div>
 
@@ -252,7 +252,7 @@ export function ParentDashboard() {
                   onClick={() => navigate('/app/communication/std-101')}
                   className="w-full justify-center"
                 >
-                  Send Response to Mentor
+                  {t("Send Response to Mentor")}
                 </Button>
               </div>
             </div>
@@ -264,13 +264,13 @@ export function ParentDashboard() {
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
                 <span className="flex items-center gap-2">
                   <GraduationCap className="w-4 h-4 text-blue-600" />
-                  Enrolled Subjects & Attendance Breakdown
+                  {t("Enrolled Subjects & Attendance Breakdown")}
                 </span>
                 <Link
                   to="/app/academics"
                   className="text-xs font-medium text-blue-600 hover:underline font-sans"
                 >
-                  Full Details &rarr;
+                  {t("Full Details")} &rarr;
                 </Link>
               </CardTitle>
             </CardHeader>
@@ -290,7 +290,7 @@ export function ParentDashboard() {
                   </div>
                   <div className="text-right">
                     <span className="font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                      Grade: {course.grade}
+                      {t("Grade:")} {course.grade}
                     </span>
                   </div>
                 </div>
@@ -307,13 +307,13 @@ export function ParentDashboard() {
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
                 <span className="flex items-center gap-2">
                   <Video className="w-4 h-4 text-emerald-600" />
-                  Upcoming Parent–Teacher Conference
+                  {t("Upcoming Parent–Teacher Conference")}
                 </span>
                 <Link
                   to="/app/meetings"
                   className="text-xs font-medium text-emerald-600 hover:underline font-sans"
                 >
-                  Manage &rarr;
+                  {t("Manage")} &rarr;
                 </Link>
               </CardTitle>
             </CardHeader>
@@ -330,13 +330,13 @@ export function ParentDashboard() {
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
                 <span className="flex items-center gap-2">
                   <BellRing className="w-4 h-4 text-amber-600" />
-                  University Notices for Families
+                  {t("University Notices for Families")}
                 </span>
                 <Link
                   to="/app/notices"
                   className="text-xs font-medium text-amber-600 hover:underline font-sans"
                 >
-                  All Circulars &rarr;
+                  {t("All Circulars")} &rarr;
                 </Link>
               </CardTitle>
             </CardHeader>
@@ -368,8 +368,8 @@ export function ParentDashboard() {
       <Modal
         isOpen={linkModalOpen}
         onClose={() => setLinkModalOpen(false)}
-        title="Link Student Account"
-        description="Establish an authorized parent-student relationship to view academic progress."
+        title={t("Link Student Account")}
+        description={t("Establish an authorized parent-student relationship to view academic progress.")}
       >
         <form onSubmit={handleRequestLink} className="space-y-3 text-xs">
           <div>
@@ -408,9 +408,9 @@ export function ParentDashboard() {
               onChange={(e) => setRelationshipInput(e.target.value)}
               className="w-full p-2 border border-slate-300 rounded-lg text-xs cursor-pointer"
             >
-              <option value="Father">Father</option>
-              <option value="Mother">Mother</option>
-              <option value="Guardian">Legal Guardian</option>
+              <option value="Father">{t("Father")}</option>
+              <option value="Mother">{t("Mother")}</option>
+              <option value="Guardian">{t("Legal Guardian")}</option>
             </select>
           </div>
 

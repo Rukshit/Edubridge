@@ -1,7 +1,696 @@
 /**
  * EduBridge i18n Translation Dictionary
  * Supported: en, te, ta, kn, gu, hi, es, fr, zh, ar, bn, pt
+ * Rule: Standard Latin/Arabic numerals (0-9) are ALWAYS preserved across all languages.
  */
+
+// Comprehensive phrase translations map
+export const PHRASE_DICTIONARY = {
+  "Student Dashboard": {
+    "te": "విద్యార్థి డాష్‌బోర్డ్",
+    "ta": "மாணவர் டாஷ்போர்டு",
+    "kn": "ವಿದ್ಯಾರ್ಥಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "gu": "વિદ્યાર્થી ડેશબોર્ડ",
+    "hi": "छात्र डैशबोर्ड",
+    "es": "Panel de Estudiante",
+    "fr": "Tableau de Bord Étudiant"
+  },
+  "Faculty & Advisor Portal": {
+    "te": "ఫ్యాకల్టీ & సలహాదారు పోర్టల్",
+    "ta": "ஆசிரியர் & ஆலோசகர் போர்டல்",
+    "kn": "ಅಧ್ಯಾಪಕರು ಮತ್ತು ಸಲಹೆಗಾರರ ಪೋರ್ಟಲ್",
+    "gu": "ફેકલ્ટી અને સલાહકાર પોર્ટલ",
+    "hi": "संकाय और सलाहकार पोर्टल",
+    "es": "Portal de Profesores y Asesores",
+    "fr": "Portail des Enseignants et Conseillers"
+  },
+  "Parent & Guardian Portal": {
+    "te": "తల్లిదండ్రులు & సంరక్షకుల పోర్టల్",
+    "ta": "பெற்றோர் மற்றும் பாதுகாவலர் போர்ட்டல்",
+    "kn": "ಪೋಷಕರು ಮತ್ತು ರಕ್ಷಕರ ಪೋರ್ಟಲ್",
+    "gu": "વાલી અને રક્ષક પોર્ટલ",
+    "hi": "अभिभावक और संरक्षक पोर्टल",
+    "es": "Portal de Padres y Tutores",
+    "fr": "Portail Parents et Tuteurs"
+  },
+  "University Administration": {
+    "te": "విశ్వవిద్యాలయ పరిపాలన",
+    "ta": "பல்கலைக்கழக நிர்வாகம்",
+    "kn": "ವಿಶ್ವವಿದ್ಯಾಲಯ ಆಡಳಿತ",
+    "gu": "યુનિવર્સિટી વહીવટ",
+    "hi": "विश्वविद्यालय प्रशासन",
+    "es": "Administración Universitaria",
+    "fr": "Administration Universitaire"
+  },
+  "Student Communication Room": {
+    "te": "విద్యార్థి కమ్యూనికేషన్ గది",
+    "ta": "மாணவர் தொடர்பு அறை",
+    "kn": "ವಿದ್ಯಾರ್ಥಿ ಸಂವಹನ ಕೊಠಡಿ",
+    "gu": "વિદ્યાર્થી સંવાદ રૂમ",
+    "hi": "छात्र संचार कक्ष",
+    "es": "Sala de Comunicación Estudiantil",
+    "fr": "Salle de Communication Étudiante"
+  },
+  "Overview": {
+    "te": "అవలోకనం",
+    "ta": "கண்ணோட்டம்",
+    "kn": "ಅವಲೋಕನ",
+    "gu": "ઓવરવ્યૂ",
+    "hi": "अवलोकन",
+    "es": "Resumen",
+    "fr": "Aperçu"
+  },
+  "Collaboration": {
+    "te": "సహకారం",
+    "ta": "ஒத்துழைப்பு",
+    "kn": "ಸಹಯೋಗ",
+    "gu": "સહયોગ",
+    "hi": "सहयोग",
+    "es": "Colaboración",
+    "fr": "Collaboration"
+  },
+  "Records": {
+    "te": "రికార్డులు",
+    "ta": "பதிவுகள்",
+    "kn": "ದಾಖಲೆಗಳು",
+    "gu": "રેકોર્ડ્સ",
+    "hi": "अभिलेख",
+    "es": "Registros",
+    "fr": "Dossiers"
+  },
+  "Curriculum": {
+    "te": "పాఠ్యాంశాలు",
+    "ta": "பாடத்திட்டம்",
+    "kn": "ಪಠ್ಯಕ್ರಮ",
+    "gu": "અભ્યાસક્રમ",
+    "hi": "पाठ्यक्रम",
+    "es": "Plan de Estudios",
+    "fr": "Programme d'Études"
+  },
+  "Assessments": {
+    "te": "మూల్యాంకనాలు",
+    "ta": "மதிப்பீடுகள்",
+    "kn": "ಮೌಲ್ಯಮಾಪನಗಳು",
+    "gu": "મૂલ્યાંકન",
+    "hi": "मूल्यांकन",
+    "es": "Evaluaciones",
+    "fr": "Évaluations"
+  },
+  "Bulletins": {
+    "te": "బులెటిన్లు",
+    "ta": "அறிவிப்புகள்",
+    "kn": "ಬುಲೆಟಿನ್‌ಗಳು",
+    "gu": "સમાચાર પત્રિકા",
+    "hi": "बुलेटिन",
+    "es": "Boletines",
+    "fr": "Bulletins"
+  },
+  "Schedules": {
+    "te": "షెడ్యూల్‌లు",
+    "ta": "அட்டவணைகள்",
+    "kn": "ವೇಳಾಪಟ್ಟಿಗಳು",
+    "gu": "સમયપત્રક",
+    "hi": "समय-सारिणी",
+    "es": "Horarios",
+    "fr": "Emplois du temps"
+  },
+  "Knowledge Base": {
+    "te": "నాలెడ్జ్ బేస్",
+    "ta": "அறிவுத் தளம்",
+    "kn": "ಜ್ಞಾನ ಭಂಡಾರ",
+    "gu": "જ્ઞાન આધાર",
+    "hi": "ज्ञानकोष",
+    "es": "Base de Conocimientos",
+    "fr": "Base de Connaissances"
+  },
+  "Parent & Guardian Portal (SRS FR-21)": {
+    "te": "తల్లిదండ్రులు & సంరక్షకుల పోర్టల్ (SRS FR-21)",
+    "ta": "பெற்றோர் மற்றும் பாதுகாவலர் போர்ட்டல் (SRS FR-21)",
+    "kn": "ಪೋಷಕರು ಮತ್ತು ರಕ್ಷಕರ ಪೋರ್ಟಲ್ (SRS FR-21)",
+    "gu": "વાલી અને રક્ષક પોર્ટલ (SRS FR-21)",
+    "hi": "अभिभावक और संरक्षक पोर्टल (SRS FR-21)",
+    "es": "Portal de Padres y Tutores (SRS FR-21)",
+    "fr": "Portail Parents et Tuteurs (SRS FR-21)"
+  },
+  "Preferred Language:": {
+    "te": "ప్రాధాన్య భాష:",
+    "ta": "விருப்பமான மொழி:",
+    "kn": "ಆದ್ಯತೆಯ ಭಾಷೆ:",
+    "gu": "પસંદગીની ભાષા:",
+    "hi": "पसंदीदा भाषा:",
+    "es": "Idioma Preferido:",
+    "fr": "Langue Préférée:"
+  },
+  "Authorized to view academic records for linked student:": {
+    "te": "అనుసంధానించబడిన విద్యార్థి విద్యా రికార్డులను వీక్షించడానికి అధికారం ఉంది:",
+    "ta": "இணைக்கப்பட்ட மாணவருக்கான கல்விப் பதிவுகளைப் பார்க்க அங்கீகரிக்கப்பட்டது:",
+    "kn": "ಸಂಪರ್ಕಿತ ವಿದ್ಯಾರ್ಥಿಯ ಶೈಕ್ಷಣಿಕ ದಾಖಲೆಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಅಧಿಕಾರವಿದೆ:",
+    "gu": "જોડાયેલ વિદ્યાર્થીના શૈક્ષણિક રેકોર્ડ જોવાની અધિકૃતતા:",
+    "hi": "संबद्ध छात्र के शैक्षणिक रिकॉर्ड देखने के लिए अधिकृत:",
+    "es": "Autorizado para ver registros académicos del estudiante vinculado:",
+    "fr": "Autorisé à consulter les dossiers académiques de l'étudiant lié:"
+  },
+  "Simultaneous translation enabled for messages and official announcements.": {
+    "te": "సందేశాలు మరియు అధికారిక ప్రకటనల కోసం ఏకకాల అనువాదం ప్రారంభించబడింది.",
+    "ta": "செய்திகள் மற்றும் அதிகாரப்பூர்வ அறிவிப்புகளுக்கு ஒரே நேரத்தில் மொழிபெயர்ப்பு இயக்கப்பட்டது.",
+    "kn": "ಸಂದೇಶಗಳು ಮತ್ತು ಅಧಿಕೃತ ಪ್ರಕಟಣೆಗಳಿಗಾಗಿ ಏಕಕಾಲಿಕ ಅನುವಾದ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.",
+    "gu": "સંદેશાઓ અને સત્તાવાર ઘોષણાઓ માટે એકસાથે અનુવાદ સક્ષમ કરેલ છે.",
+    "hi": "संदेशों और आधिकारिक घोषणाओं के लिए एक साथ अनुवाद सक्षम है।",
+    "es": "Traducción simultánea activada para mensajes y comunicados oficiales.",
+    "fr": "Traduction simultanée activée pour les messages et annonces officielles."
+  },
+  "Link Another Student": {
+    "te": "మరొక విద్యార్థిని అనుసంధానించండి",
+    "ta": "மற்றொரு மாணவரை இணைக்கவும்",
+    "kn": "ಮತ್ತೊಬ್ಬ ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಲಿಂಕ್ ಮಾಡಿ",
+    "gu": "બીજા વિદ્યાર્થીને લિંક કરો",
+    "hi": "अन्य छात्र को लिंक करें",
+    "es": "Vincular a Otro Estudiante",
+    "fr": "Lier un Autre Étudiant"
+  },
+  "Open Communication Room": {
+    "te": "కమ్యూనికేషన్ గదిని తెరవండి",
+    "ta": "தொடர்பு அறையைத் திறக்கவும்",
+    "kn": "ಸಂವಹನ ಕೊಠಡಿಯನ್ನು ತೆರೆಯಿರಿ",
+    "gu": "સંવાદ રૂમ ખોલો",
+    "hi": "संचार कक्ष खोलें",
+    "es": "Abrir Sala de Comunicación",
+    "fr": "Ouvrir la Salle de Communication"
+  },
+  "Student Attendance": {
+    "te": "విద్యార్థి హాజరు",
+    "ta": "மாணவர் வருகை",
+    "kn": "ವಿದ್ಯಾರ್ಥಿ ಹಾಜರಾತಿ",
+    "gu": "વિદ્યાર્થી હાજરી",
+    "hi": "छात्र उपस्थिति",
+    "es": "Asistencia del Estudiante",
+    "fr": "Présence de l'Étudiant"
+  },
+  "Req: 75.0%": {
+    "te": "అవసరం: 75.0%",
+    "ta": "தேவை: 75.0%",
+    "kn": "ಅಗತ್ಯ: 75.0%",
+    "gu": "જરૂરી: 75.0%",
+    "hi": "आवश्यक: 75.0%",
+    "es": "Requerido: 75.0%",
+    "fr": "Requis: 75.0%"
+  },
+  "Good Standing": {
+    "te": "మంచి స్థితి",
+    "ta": "நல்ல நிலை",
+    "kn": "ಉತ್ತಮ ಸ್ಥಿತಿ",
+    "gu": "સારી સ્થિતિ",
+    "hi": "अच्छी स्थिति",
+    "es": "Buen Estado",
+    "fr": "En Règle"
+  },
+  "Above university minimum threshold": {
+    "te": "విశ్వవిద్యాలయ కనీస పరిమితి కంటే ఎక్కువ",
+    "ta": "பல்கலைக்கழக குறைந்தபட்ச வரம்பிற்கு மேல்",
+    "kn": "ವಿಶ್ವವಿದ್ಯಾಲಯದ ಕನಿಷ್ಠ ಮಿತಿಗಿಂತ ಹೆಚ್ಚು",
+    "gu": "યુનિવર્સિટીની લઘુત્તમ મર્યાદા કરતાં વધુ",
+    "hi": "विश्वविद्यालय की न्यूनतम सीमा से ऊपर",
+    "es": "Por encima del umbral mínimo universitario",
+    "fr": "Au-dessus du seuil minimum universitaire"
+  },
+  "Cumulative CGPA": {
+    "te": "మొత్తం CGPA",
+    "ta": "ஒட்டுமொத்த CGPA",
+    "kn": "ಒಟ್ಟು CGPA",
+    "gu": "કુલ CGPA",
+    "hi": "कुल CGPA",
+    "es": "CGPA Acumulado",
+    "fr": "CGPA Cumulé"
+  },
+  "Out of 4.00": {
+    "te": "4.00 లో",
+    "ta": "4.00 இல்",
+    "kn": "4.00 ರಲ್ಲಿ",
+    "gu": "4.00 માંથી",
+    "hi": "4.00 में से",
+    "es": "De 4.00",
+    "fr": "Sur 4.00"
+  },
+  "Dean's List Honoree": {
+    "te": "డీన్స్ లిస్ట్ గౌరవగ్రహీత",
+    "ta": "டீன் கெளரவப் பட்டியல் பெறுநர்",
+    "kn": "ಡೀನ್ ಗೌರವ ಪಟ್ಟಿ ಪುರಸ್ಕೃತ",
+    "gu": "ડીનની યાદી સન્માનિત",
+    "hi": "डीन सूची सम्मानित",
+    "es": "Honrado en la Lista del Decano",
+    "fr": "Inscrit au Tableau d'Honneur du Doyen"
+  },
+  "Dean's Honor List": {
+    "te": "డీన్స్ హానర్ లిస్ట్",
+    "ta": "டீன் கெளரவப் பட்டியல்",
+    "kn": "ಡೀನ್ ಗೌರವ ಪಟ್ಟಿ",
+    "gu": "ડીનની ઓનર યાદી",
+    "hi": "डीन सम्मान सूची",
+    "es": "Lista de Honor del Decano",
+    "fr": "Tableau d'Honneur du Doyen"
+  },
+  "Course Assignments": {
+    "te": "కోర్సు అసైన్మెంట్లు",
+    "ta": "பாடநெறிப் பணிகள்",
+    "kn": "ಕೋರ್ಸ್‌ ನಿಯೋಜನೆಗಳು",
+    "gu": "કોર્સ સોંપણીઓ",
+    "hi": "पाठ्यक्रम असाइनमेंट",
+    "es": "Tareas del Curso",
+    "fr": "Devoirs du Cours"
+  },
+  "Active Tasks": {
+    "te": "క్రియాశీల పనులు",
+    "ta": "செயலில் உள்ள பணிகள்",
+    "kn": "ಸಕ್ರಿಯ ಕಾರ್ಯಗಳು",
+    "gu": "સક્રિય કાર્યો",
+    "hi": "सक्रिय कार्य",
+    "es": "Tareas Activas",
+    "fr": "Tâches Actives"
+  },
+  "In Progress": {
+    "te": "పురోగతిలో ఉంది",
+    "ta": "செயலில் உள்ளது",
+    "kn": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+    "gu": "ચાલુ છે",
+    "hi": "प्रगति पर है",
+    "es": "En Progreso",
+    "fr": "En Cours"
+  },
+  "Upcoming Advising": {
+    "te": "రాబోయే సలహాలు",
+    "ta": "வரவிருக்கும் ஆலோசனை",
+    "kn": "ಮುಂಬರುವ ಸಮಾಲೋಚನೆ",
+    "gu": "આગામી સલાહ",
+    "hi": "आगामी परामर्श",
+    "es": "Próxima Asesoría",
+    "fr": "Conseil à Venir"
+  },
+  "Oct 22": {
+    "te": "అక్టోబర్ 22",
+    "ta": "அக்டோபர் 22",
+    "kn": "ಅಕ್ಟೋಬರ್ 22",
+    "gu": "ઓક્ટોબર 22",
+    "hi": "अक्टूबर 22",
+    "es": "22 de Oct",
+    "fr": "22 Oct"
+  },
+  "15:30 UTC": {
+    "te": "15:30 UTC",
+    "ta": "15:30 UTC",
+    "kn": "15:30 UTC",
+    "gu": "15:30 UTC",
+    "hi": "15:30 UTC",
+    "es": "15:30 UTC",
+    "fr": "15:30 UTC"
+  },
+  "Tri-Party Conference": {
+    "te": "త్రి-పక్ష సదస్సు",
+    "ta": "முத்தரப்பு மாநாடு",
+    "kn": "ತ್ರಿ-ಪಕ್ಷ ಸಮ್ಮೇಳನ",
+    "gu": "ત્રિ-પક્ષીય પરિષદ",
+    "hi": "त्रि-पक्षीय सम्मेलन",
+    "es": "Conferencia Tripartita",
+    "fr": "Conférence Tripartite"
+  },
+  "With Dr. Sarah Jenkins": {
+    "te": "డాక్టర్ సారా జెంకిన్స్‌తో",
+    "ta": "டாக்டர் சாரா ஜென்கின்ஸுடன்",
+    "kn": "ಡಾ. ಸಾರಾ ಜೆಂಕಿನ್ಸ್ ಅವರೊಂದಿಗೆ",
+    "gu": "ડો. સારાહ જેનકિન્સ સાથે",
+    "hi": "डॉ. सारा जेनकिंस के साथ",
+    "es": "Con la Dra. Sarah Jenkins",
+    "fr": "Avec Dre Sarah Jenkins"
+  },
+  "Guardian Actions": {
+    "te": "సంరక్షకుని చర్యలు",
+    "ta": "பாதுகாவலர் நடவடிக்கைகள்",
+    "kn": "ಪೋಷಕರ ಕ್ರಮಗಳು",
+    "gu": "વાલી ક્રિયાઓ",
+    "hi": "अभिभावक कार्य",
+    "es": "Acciones del Tutor",
+    "fr": "Actions du Tuteur"
+  },
+  "Open Tri-Party Room": {
+    "te": "త్రి-పక్ష గదిని తెరవండి",
+    "ta": "முத்தரப்பு அறையைத் திறக்கவும்",
+    "kn": "ತ್ರಿ-ಪಕ್ಷ ಕೊಠಡಿಯನ್ನು ತೆರೆಯಿರಿ",
+    "gu": "ત્રિ-પક્ષીય રૂમ ખોલો",
+    "hi": "त्रि-पक्षीय कक्ष खोलें",
+    "es": "Abrir Sala Tripartita",
+    "fr": "Ouvrir Salle Tripartite"
+  },
+  "Message mentor & Alex": {
+    "te": "మెంటార్ & అలెక్స్‌కి సందేశం పంపండి",
+    "ta": "வழிகாட்டி மற்றும் அலெக்ஸுக்கு செய்தி அனுப்புங்கள்",
+    "kn": "ಮಾರ್ಗದರ್ಶಕ ಮತ್ತು ಅಲೆಕ್ಸ್‌ಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+    "gu": "મેન્ટર અને એલેક્સને સંદેશ મોકલો",
+    "hi": "मेंटर और एलेक्स को संदेश भेजें",
+    "es": "Mensaje al mentor y a Alex",
+    "fr": "Envoyer un message au mentor et à Alex"
+  },
+  "View Detailed Attendance": {
+    "te": "వివరణాత్మక హాజరును వీక్షించండి",
+    "ta": "விரிவான வருகையைக் காண்க",
+    "kn": "ವಿವರವಾದ ಹಾಜರಾತಿಯನ್ನು ವೀಕ್ಷಿಸಿ",
+    "gu": "વિગતવાર હાજરી જુઓ",
+    "hi": "विस्तृत उपस्थिति देखें",
+    "es": "Ver Asistencia Detallada",
+    "fr": "Voir Présence Détaillée"
+  },
+  "Check attendance history": {
+    "te": "హాజరు చరిత్రను తనిఖీ చేయండి",
+    "ta": "வருகை வரலாற்றைச் சரிபார்க்கவும்",
+    "kn": "ಹಾಜರಾತಿ ಇತಿಹಾಸವನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "gu": "હાજરીનો ઇતિહાસ તપાસો",
+    "hi": "उपस्थिति इतिहास जांचें",
+    "es": "Comprobar historial de asistencia",
+    "fr": "Vérifier l'historique des présences"
+  },
+  "Review Coursework Grades": {
+    "te": "కోర్సువర్క్ గ్రేడ్‌లను సమీక్షించండి",
+    "ta": "பாடநெறி மதிப்பெண்களை மதிப்பாய்வு செய்யவும்",
+    "kn": "ಕೋರ್ಸ್‌ವರ್ಕ್ ಶ್ರೇಣಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "gu": "કોર્સવર્ક ગ્રેડની સમીક્ષા કરો",
+    "hi": "कोर्सवर्क ग्रेड की समीक्षा करें",
+    "es": "Revisar Calificaciones del Curso",
+    "fr": "Consulter les Notes de Cours"
+  },
+  "Check internal marks": {
+    "te": "అంతర్గత మార్కులను తనిఖీ చేయండి",
+    "ta": "உள் மதிப்பெண்களைச் சரிபார்க்கவும்",
+    "kn": "ಆಂತರಿಕ ಅಂಕಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "gu": "આંતરિક ગુણ તપાસો",
+    "hi": "आंतरिक अंक जांचें",
+    "es": "Verificar marcas internas",
+    "fr": "Vérifier les notes internes"
+  },
+  "Parent–Teacher Meetings": {
+    "te": "తల్లిదండ్రులు-ఉపాధ్యాయుల సమావేశాలు",
+    "ta": "பெற்றோர்-ஆசிரியர் கூட்டங்கள்",
+    "kn": "ಪೋಷಕ-ಶಿಕ್ಷಕರ ಸಭೆಗಳು",
+    "gu": "વાલી-શિક્ષક બેઠકો",
+    "hi": "अभिभावक-शिक्षक बैठकें",
+    "es": "Reuniones de Padres y Profesores",
+    "fr": "Rencontres Parents-Professeurs"
+  },
+  "Confirm advising schedule": {
+    "te": "సలహా షెడ్యూల్‌ను నిర్ధారించండి",
+    "ta": "ஆலோசனை அட்டவணையை உறுதிப்படுத்தவும்",
+    "kn": "ಸಲಹಾ ವೇಳಾಪಟ್ಟಿಯನ್ನು ದೃಢೀಕರಿಸಿ",
+    "gu": "સલાહકાર સમયપત્રકની પુષ્ટિ કરો",
+    "hi": "परामर्श समय-सारिणी की पुष्टि करें",
+    "es": "Confirmar horario de asesoría",
+    "fr": "Confirmer l'horaire de conseil"
+  },
+  "Tri-Party Room Update (With Academic Advisor)": {
+    "te": "త్రి-పక్ష గది అప్‌డేట్ (విద్యా సలహాదారుతో)",
+    "ta": "முத்தரப்பு அறை புதுப்பிப்பு (கல்வி ஆலோசகருடன்)",
+    "kn": "ತ್ರಿ-ಪಕ್ಷ ಕೊಠಡಿ ಅಪ್‌ಡೇಟ್ (ಶೈಕ್ಷಣಿಕ ಸಲಹೆಗಾರರೊಂದಿಗೆ)",
+    "gu": "ત્રિ-પક્ષીય રૂમ અપડેટ (શૈક્ષણિક સલાહકાર સાથે)",
+    "hi": "त्रि-पक्षीय कक्ष अपडेट (अकादमिक सलाहकार के साथ)",
+    "es": "Actualización de Sala Tripartita (Con Asesor Académico)",
+    "fr": "Mise à jour Salle Tripartite (Avec Conseiller Académique)"
+  },
+  "Enter Room": {
+    "te": "గదిలోకి ప్రవేశించండి",
+    "ta": "அறைக்குள் நுழையவும்",
+    "kn": "ಕೊಠಡಿಗೆ ಪ್ರವೇಶಿಸಿ",
+    "gu": "રૂમમાં પ્રવેશો",
+    "hi": "कक्ष में प्रवेश करें",
+    "es": "Entrar a la Sala",
+    "fr": "Entrer dans la Salle"
+  },
+  "Dr. Sarah Jenkins (Advisor)": {
+    "te": "డాక్టర్ సారా జెంకిన్స్ (సలహాదారు)",
+    "ta": "டாக்டர் சாரா ஜென்கின்ஸ் (ஆலோசகர்)",
+    "kn": "ಡಾ. ಸಾರಾ ಜೆಂಕಿನ್ಸ್ (ಸಲಹೆಗಾರ)",
+    "gu": "ડો. સારાહ જેનકિન્સ (સલાહકાર)",
+    "hi": "डॉ. सारा जेनकिंस (सलाहकार)",
+    "es": "Dra. Sarah Jenkins (Asesora)",
+    "fr": "Dre Sarah Jenkins (Conseillère)"
+  },
+  "Today at 09:30": {
+    "te": "ఈ రోజు 09:30 వద్ద",
+    "ta": "இன்று 09:30 மணிக்கு",
+    "kn": "ಇಂದು 09:30 ಕ್ಕೆ",
+    "gu": "આજે 09:30 વાગ્યે",
+    "hi": "आज 09:30 बजे",
+    "es": "Hoy a las 09:30",
+    "fr": "Aujourd'hui à 09:30"
+  },
+  "I scheduled our upcoming Tri-Party Academic Review for October 22 at 15:30. Simultaneous translation will be active on the call. Please confirm if that slot works for both of you.": {
+    "te": "అక్టోబర్ 22న 15:30కి మా రాబోయే ట్రై-పార్టీ అకాడెమిక్ రివ్యూను షెడ్యూల్ చేసాను. కాల్‌లో ఏకకాల అనువాదం సక్రియంగా ఉంటుంది. ఆ స్లాట్ మీ ఇద్దరికీ పని చేస్తుందో లేదో దయచేసి నిర్ధారించండి.",
+    "ta": "அக்டோபர் 22 அன்று 15:30 மணிக்கு நமது வரவிருக்கும் முத்தரப்பு கல்வி மறுஆய்வை திட்டமிட்டுள்ளேன். அழைப்பில் ஒரே நேரத்தில் மொழிபெயர்ப்பு செயலில் இருக்கும். அந்த நேரம் உங்கள் இருவருக்கும் சரியாக இருக்குமா என்பதை உறுதிப்படுத்தவும்.",
+    "kn": "ಅಕ್ಟೋಬರ್ 22 ರಂದು 15:30 ಕ್ಕೆ ನಮ್ಮ ಮುಂಬರುವ ತ್ರಿ-ಪಕ್ಷೀಯ ಶೈಕ್ಷಣಿಕ ಪರಿಶೀಲನೆಯನ್ನು ನಿಗದಿಪಡಿಸಿದ್ದೇನೆ. ಕರೆಯಲ್ಲಿ ಏಕಕಾಲಿಕ ಅನುವಾದ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ. ಆ ಸಮಯ ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಸರಿಹೊಂದುತ್ತದೆಯೇ ಎಂದು ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ.",
+    "gu": "મેં 22 ઓક્ટોબરે 15:30 વાગ્યે અમારી આગામી ત્રિ-પક્ષીય શૈક્ષણિક સમીક્ષા શેડ્યૂલ કરી છે. કૉલ પર એકસાથે અનુવાદ સક્રિય રહેશે. કૃપા કરીને પુષ્ટિ કરો કે તે સમય તમારા બંને માટે અનુકૂળ છે.",
+    "hi": "मैंने 22 अक्टूबर को 15:30 बजे हमारी आगामी त्रि-पक्षीय अकादमिक समीक्षा निर्धारित की है। कॉल पर एक साथ अनुवाद सक्रिय रहेगा। कृपया पुष्टि करें कि क्या वह समय आप दोनों के लिए उपयुक्त है।",
+    "es": "He programado nuestra próxima Revisión Académica Tripartita para el 22 de octubre a las 15:30. La traducción simultánea estará activa en la llamada. Por favor confirmen si ese horario les conviene a ambos.",
+    "fr": "J'ai planifié notre prochain examen académique tripartite pour le 22 octobre à 15:30. La traduction simultanée sera active lors de l'appel. Veuillez confirmer si ce créneau vous convient à tous les deux."
+  },
+  "Translated into preferred language • Verified Advisor Message": {
+    "te": "ప్రాధాన్య భాషలోకి అనువదించబడింది • ధృవీకరించబడిన సలహాదారు సందేశం",
+    "ta": "விருப்பமான மொழியில் மொழிபெயர்க்கப்பட்டது • சரிபார்க்கப்பட்ட ஆலோசகர் செய்தி",
+    "kn": "ಆದ್ಯತೆಯ ಭಾಷೆಗೆ ಅನುವಾದಿಸಲಾಗಿದೆ • ಪರಿಶೀಲಿಸಿದ ಸಲಹೆಗಾರರ ಸಂದೇಶ",
+    "gu": "પસંદગીની ભાષામાં અનુવાદિત • ચકાસાયેલ સલાહકાર સંદેશ",
+    "hi": "पसंदीदा भाषा में अनुवादित • सत्यापित सलाहकार संदेश",
+    "es": "Traducido al idioma preferido • Mensaje verificado del asesor",
+    "fr": "Traduit dans la langue préférée • Message vérifié du conseiller"
+  },
+  "Send Response to Mentor": {
+    "te": "మెంటార్‌కు ప్రతిస్పందన పంపండి",
+    "ta": "வழிகாட்டிக்கு பதில் அனுப்பவும்",
+    "kn": "ಮಾರ್ಗದರ್ಶಕರಿಗೆ ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ",
+    "gu": "મેન્ટરને પ્રતિસાદ મોકલો",
+    "hi": "मेंटर को उत्तर भेजें",
+    "es": "Enviar Respuesta al Mentor",
+    "fr": "Envoyer une Réponse au Mentor"
+  },
+  "Enrolled Subjects & Attendance Breakdown": {
+    "te": "నమోదు చేసుకున్న సబ్జెక్టులు & హాజరు వివరాలు",
+    "ta": "பதிவுசெய்த பாடங்கள் & வருகை விவரங்கள்",
+    "kn": "ದಾಖಲಾದ ವಿಷಯಗಳು ಮತ್ತು ಹಾಜರಾತಿ ವಿವರಗಳು",
+    "gu": "નોંધાયેલ વિષયો અને હાજરી વિગતો",
+    "hi": "नामांकित विषय और उपस्थिति विवरण",
+    "es": "Materias Inscritas y Desglose de Asistencia",
+    "fr": "Matières Inscrites et Détail des Présences"
+  },
+  "Full Details": {
+    "te": "పూర్తి వివరాలు",
+    "ta": "முழு விவரங்கள்",
+    "kn": "ಸಂಪೂರ್ಣ ವಿವರಗಳು",
+    "gu": "સંપૂર્ણ વિગતો",
+    "hi": "पूर्ण विवरण",
+    "es": "Detalles Completos",
+    "fr": "Tous les Détails"
+  },
+  "Upcoming Parent–Teacher Conference": {
+    "te": "రాబోయే తల్లిదండ్రులు-ఉపాధ్యాయుల సమావేశం",
+    "ta": "வரவிருக்கும் பெற்றோர்-ஆசிரியர் மாநாடு",
+    "kn": "ಮುಂಬರುವ ಪೋಷಕ-ಶಿಕ್ಷಕರ ಸಮ್ಮೇಳನ",
+    "gu": "આગામી વાલી-શિક્ષક પરિષદ",
+    "hi": "आगामी अभिभावक-शिक्षक सम्मेलन",
+    "es": "Próxima Conferencia de Padres y Profesores",
+    "fr": "Prochaine Conférence Parents-Professeurs"
+  },
+  "Manage": {
+    "te": "నిర్వహించండి",
+    "ta": "நிர்வகி",
+    "kn": "ನಿರ್ವಹಿಸಿ",
+    "gu": "સંચાલન કરો",
+    "hi": "प्रबंधित करें",
+    "es": "Gestionar",
+    "fr": "Gérer"
+  },
+  "University Notices for Families": {
+    "te": "కుటుంబాల కోసం విశ్వవిద్యాలయ నోటీసులు",
+    "ta": "குடும்பங்களுக்கான பல்கலைக்கழக அறிவிப்புகள்",
+    "kn": "ಕುಟುಂಬಗಳಿಗಾಗಿ ವಿಶ್ವವಿದ್ಯಾಲಯದ ಸೂಚನೆಗಳು",
+    "gu": "પરિવારો માટે યુનિવર્સિટી સૂચનાઓ",
+    "hi": "परिवारों के लिए विश्वविद्यालय नोटिस",
+    "es": "Avisos Universitarios para Familias",
+    "fr": "Avis Universitaires pour les Familles"
+  },
+  "All Circulars": {
+    "te": "అన్ని సర్క్యులర్లు",
+    "ta": "அனைத்து சுற்றறிக்கைகள்",
+    "kn": "ಎಲ್ಲಾ ಸುತ್ತೋಲೆಗಳು",
+    "gu": "તમામ પરિપત્રો",
+    "hi": "सभी परिपत्र",
+    "es": "Todas las Circulares",
+    "fr": "Toutes les Circulaires"
+  },
+  "Read bulletin": {
+    "te": "బులెటిన్ చదవండి",
+    "ta": "அறிவிப்பைப் படியுங்கள்",
+    "kn": "ಬುಲೆಟಿನ್ ಓದಿ",
+    "gu": "સમાચાર પત્રિકા વાંચો",
+    "hi": "बुलेटिन पढ़ें",
+    "es": "Leer boletín",
+    "fr": "Lire le bulletin"
+  },
+  "View Meeting Details": {
+    "te": "సమావేశ వివరాలను వీక్షించండి",
+    "ta": "கூட்ட விவரங்களைக் காண்க",
+    "kn": "ಸಭೆಯ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "gu": "મીટિંગની વિગતો જુઓ",
+    "hi": "बैठक विवरण देखें",
+    "es": "Ver Detalles de la Reunión",
+    "fr": "Voir les Détails de la Réunion"
+  },
+  "Student:": {
+    "te": "విద్యార్థి:",
+    "ta": "மாணவர்:",
+    "kn": "ವಿದ್ಯಾರ್ಥಿ:",
+    "gu": "વિદ્યાર્થી:",
+    "hi": "छात्र:",
+    "es": "Estudiante:",
+    "fr": "Étudiant:"
+  },
+  "Mentor:": {
+    "te": "మెంటార్:",
+    "ta": "வழிகாட்டி:",
+    "kn": "ಮಾರ್ಗದರ್ಶಕ:",
+    "gu": "મેન્ટર:",
+    "hi": "मेंटर:",
+    "es": "Mentor:",
+    "fr": "Mentor:"
+  },
+  "Parent:": {
+    "te": "తల్లిదండ్రులు:",
+    "ta": "பெற்றோர்:",
+    "kn": "ಪೋಷಕರು:",
+    "gu": "વાલી:",
+    "hi": "अभिभावक:",
+    "es": "Padre:",
+    "fr": "Parent:"
+  },
+  "Grade:": {
+    "te": "గ్రేడ్:",
+    "ta": "தரம்:",
+    "kn": "ಗ್ರೇಡ್:",
+    "gu": "ગ્રેડ:",
+    "hi": "ग्रेड:",
+    "es": "Calificación:",
+    "fr": "Note:"
+  },
+  "Mark Daily Attendance": {
+    "te": "రోజువారీ హాజరును గుర్తించండి",
+    "ta": "தினசரி வருகையைக் குறிக்கவும்",
+    "kn": "ದೈನಂದಿನ ಹಾಜರಾತಿ ಗುರುತಿಸಿ",
+    "gu": "દૈનિક હાજરી નોંધો",
+    "hi": "दैनिक उपस्थिति दर्ज करें",
+    "es": "Registrar Asistencia Diaria",
+    "fr": "Marquer la Présence Quotidienne"
+  },
+  "Record roll call for CS301": {
+    "te": "CS301 కోసం రోల్ కాల్ రికార్డ్ చేయండి",
+    "ta": "CS301-க்கான வருகைப் பதிவை பதிவு செய்யவும்",
+    "kn": "CS301 ಗಾಗಿ ರೋಲ್ ಕಾಲ್ ದಾಖಲಿಸಿ",
+    "gu": "CS301 માટે રોલ કૉલ રેકોર્ડ કરો",
+    "hi": "CS301 के लिए रोल कॉल दर्ज करें",
+    "es": "Pasar lista para CS301",
+    "fr": "Faire l'appel pour CS301"
+  },
+  "Publish Circular": {
+    "te": "సర్క్యులర్‌ను ప్రచురించండి",
+    "ta": "சுற்றறிக்கையை வெளியிடவும்",
+    "kn": "ಸುತ್ತೋಲೆ ಪ್ರಕಟಿಸಿ",
+    "gu": "પરિપત્ર પ્રકાશિત કરો",
+    "hi": "परिपत्र प्रकाशित करें",
+    "es": "Publicar Circular",
+    "fr": "Publier une Circulaire"
+  },
+  "Draft announcement to students": {
+    "te": "విద్యార్థుల కోసం ప్రకటనను రూపొందించండి",
+    "ta": "மாணவர்களுக்கான அறிவிப்பை வரைவு செய்யவும்",
+    "kn": "ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಪ್ರಕಟಣೆ ಕರಡು ಮಾಡಿ",
+    "gu": "વિદ્યાર્થીઓ માટે ઘોષણા તૈયાર કરો",
+    "hi": "छात्रों के लिए घोषणा तैयार करें",
+    "es": "Borrador de anuncio a estudiantes",
+    "fr": "Rédiger une annonce pour les étudiants"
+  },
+  "Schedule Conference": {
+    "te": "సమావేశాన్ని షెడ్యూల్ చేయండి",
+    "ta": "மாநாட்டைத் திட்டமிடுங்கள்",
+    "kn": "ಸಮ್ಮೇಳನ ನಿಗದಿಪಡಿಸಿ",
+    "gu": "પરિષદ શેડ્યૂલ કરો",
+    "hi": "सम्मेलन निर्धारित करें",
+    "es": "Programar Conferencia",
+    "fr": "Planifier une Conférence"
+  },
+  "Setup parent-teacher meeting": {
+    "te": "తల్లిదండ్రులు-ఉపాధ్యాయుల సమావేశాన్ని ఏర్పాటు చేయండి",
+    "ta": "பெற்றோர்-ஆசிரியர் கூட்டத்தை அமைக்கவும்",
+    "kn": "ಪೋಷಕ-ಶಿಕ್ಷಕರ ಸಭೆ ಆಯೋಜಿಸಿ",
+    "gu": "વાલી-શિક્ષક બેઠક ગોઠવો",
+    "hi": "अभिभावक-शिक्षक बैठक आयोजित करें",
+    "es": "Organizar reunión de padres y profesores",
+    "fr": "Organiser rencontre parents-professeurs"
+  },
+  "Post Assignment": {
+    "te": "అసైన్‌మెంట్‌ను పోస్ట్ చేయండి",
+    "ta": "பணியை இடுகையிடவும்",
+    "kn": "ನಿಯೋಜನೆ ಪೋಸ್ಟ್ ಮಾಡಿ",
+    "gu": "સોંપણી પોસ્ટ કરો",
+    "hi": "असाइनमेंट पोस्ट करें",
+    "es": "Publicar Tarea",
+    "fr": "Publier un Devoir"
+  },
+  "Create new coursework problem set": {
+    "te": "కొత్త కోర్స్‌వర్క్ సమస్యల సెట్‌ను సృష్టించండి",
+    "ta": "புதிய பாடநெறி சிக்கல் தொகுப்பை உருவாக்கவும்",
+    "kn": "ಹೊಸ ಕೋರ್ಸ್‌ವರ್ಕ್ ಸಮಸ್ಯೆಗಳ ಗುಂಪನ್ನು ರಚಿಸಿ",
+    "gu": "નવો કોર્સવર્ક પ્રશ્ન સેટ બનાવો",
+    "hi": "नया कोर्सवर्क प्रश्न सेट बनाएं",
+    "es": "Crear nuevo conjunto de problemas del curso",
+    "fr": "Créer une nouvelle série d'exercices de cours"
+  },
+  "Office Hours & Mentoring": {
+    "te": "కార్యాలయ వేళలు & మెంటరింగ్",
+    "ta": "அலுவலக நேரம் & வழிகாட்டுதல்",
+    "kn": "ಕಚೇರಿ ಸಮಯ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ",
+    "gu": "ઓફિસ સમય અને માર્ગદર્શન",
+    "hi": "कार्यालय समय और परामर्श",
+    "es": "Horas de Consulta y Tutoría",
+    "fr": "Heures de Permanence et Tutorat"
+  },
+  "Assignment Submitted Successfully!": {
+    "te": "అసైన్‌మెంట్ విజయవంతంగా సమర్పించబడింది!",
+    "ta": "பணி வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது!",
+    "kn": "ನಿಯೋಜನೆಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ!",
+    "gu": "સોંપણી સફળતાપૂર્વક સબમિટ થઈ ગઈ!",
+    "hi": "असाइनमेंट सफलतापूर्वक जमा किया गया!",
+    "es": "¡Tarea enviada con éxito!",
+    "fr": "Devoir soumis avec succès!"
+  },
+  "Submit Assignment": {
+    "te": "అసైన్‌మెంట్‌ను సమర్పించండి",
+    "ta": "பணியைச் சமர்ப்பிக்கவும்",
+    "kn": "ನಿಯೋಜನೆ ಸಲ್ಲಿಸಿ",
+    "gu": "સોંપણી સબમિટ કરો",
+    "hi": "असाइनमेंट जमा करें",
+    "es": "Entregar Tarea",
+    "fr": "Rendre le Devoir"
+  },
+  "Enrolled Courses": {
+    "te": "నమోదైన కోర్సులు",
+    "ta": "பதிவுசெய்த படிப்புகள்",
+    "kn": "ದಾಖಲಾದ ಕೋರ್ಸ್‌ಗಳು",
+    "gu": "નોંધાયેલ અભ્યાસક્રમો",
+    "hi": "नामांकित पाठ्यक्रम",
+    "es": "Cursos Inscritos",
+    "fr": "Cours Inscrits"
+  },
+  "Single Device Active": {
+    "te": "ఒకే పరికరం సక్రియంగా ఉంది",
+    "ta": "ஒரே சாதனம் செயலில் உள்ளது",
+    "kn": "ಒಂದೇ ಸಾಧನ ಸಕ್ರಿಯವಾಗಿದೆ",
+    "gu": "એક જ ઉપકરણ સક્રિય છે",
+    "hi": "एकल उपकरण सक्रिय",
+    "es": "Dispositivo Único Activo",
+    "fr": "Appareil Unique Actif"
+  }
+};
 
 const translations = {
   // ─── NAVIGATION / SIDEBAR ───────────────────────────────────────────────────
@@ -1460,26 +2149,76 @@ const translations = {
 };
 
 /**
- * Get a translated string.
- * @param {string} key - translation key
- * @param {string} langCode - language code e.g. 'te', 'hi', 'en'
- * @param {Record<string,string>} [vars] - optional interpolation vars {name: 'Rukshith'}
+ * Safely ensure all numerals in a string remain ASCII Latin/Arabic digits (0-9).
+ */
+export function preserveNumbers(str) {
+  if (typeof str !== 'string') return str;
+  // Map any localized digits back to 0-9 if present
+  const digitMap = {
+    // Kannada
+    '೦': '0', '೧': '1', '೨': '2', '೩': '3', '೪': '4', '೫': '5', '೬': '6', '೭': '7', '೮': '8', '೯': '9',
+    // Tamil
+    '௦': '0', '௧': '1', '௨': '2', '௩': '3', '௪': '4', '௫': '5', '௬': '6', '௭': '7', '௮': '8', '௯': '9',
+    // Telugu
+    '౦': '0', '౧': '1', '౨': '2', '౩': '3', '౪': '4', '౫': '5', '౬': '6', '౭': '7', '౮': '8', '౯': '9',
+    // Devanagari / Hindi
+    '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+    // Gujarati
+    '૦': '0', '૧': '1', '૨': '2', '૩': '3', '૪': '4', '૫': '5', '૬': '6', '૭': '7', '૮': '8', '૯': '9',
+    // Bengali
+    '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
+    // Arabic
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+  };
+  return str.replace(/[೦-೯௦-௯౦-౯०-९૦-૯০-৯٠-٩]/g, (d) => digitMap[d] || d);
+}
+
+/**
+ * Get a translated string by key or raw English phrase.
+ * Preserves numbers in original Latin format.
+ * @param {string} keyOrPhrase - translation key or English text
+ * @param {string} langCode - language code e.g. 'kn', 'ta', 'te', 'hi', 'en'
+ * @param {Record<string,string>} [vars] - optional interpolation vars
  * @returns {string}
  */
-export function translate(key, langCode, vars = {}) {
-  const entry = translations[key];
-  if (!entry) {
-    if (process.env.NODE_ENV !== 'production') {
-      console.warn(`[i18n] Missing key: "${key}"`);
-    }
-    return key;
+export function translate(keyOrPhrase, langCode, vars = {}) {
+  if (!keyOrPhrase || typeof keyOrPhrase !== 'string') return keyOrPhrase || '';
+  if (!langCode || langCode === 'en') return keyOrPhrase;
+
+  const trimmed = keyOrPhrase.trim();
+
+  // 1. Direct key lookup in translations dictionary
+  let entry = translations[trimmed];
+
+  // 2. Direct phrase lookup in PHRASE_DICTIONARY
+  if (!entry && PHRASE_DICTIONARY[trimmed]) {
+    entry = PHRASE_DICTIONARY[trimmed];
   }
-  let str = entry[langCode] || entry['en'] || key;
-  // Simple variable interpolation: {{name}}
+
+  // 3. Case-insensitive phrase lookup
+  if (!entry) {
+    const lower = trimmed.toLowerCase();
+    for (const [phrase, trans] of Object.entries(PHRASE_DICTIONARY)) {
+      if (phrase.toLowerCase() === lower) {
+        entry = trans;
+        break;
+      }
+    }
+  }
+
+  // 4. If key lookup or phrase lookup matched
+  let result = trimmed;
+  if (entry) {
+    result = entry[langCode] || entry['en'] || trimmed;
+  }
+
+  // 5. Interpolate variables if passed
   Object.entries(vars).forEach(([k, v]) => {
-    str = str.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), v);
+    result = result.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), v);
   });
-  return str;
+
+  // 6. Guarantee standard Latin/Arabic numerals (0-9)
+  return preserveNumbers(result);
 }
 
 export default translations;

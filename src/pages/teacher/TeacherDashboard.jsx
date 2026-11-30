@@ -26,8 +26,10 @@ import { SAMPLE_STUDENTS } from '../../data/sampleStudents';
 import { SAMPLE_NOTICES } from '../../data/sampleNotices';
 import { SAMPLE_MEETINGS } from '../../data/sampleMeetings';
 import { Modal } from '../../components/ui/Modal';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function TeacherDashboard() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const teacher = CURRENT_TEACHER;
   const [search, setSearch] = useState('');
@@ -175,7 +177,7 @@ export function TeacherDashboard() {
               onChange={(e) => setRiskFilter(e.target.value)}
               className="text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer"
             >
-              <option value="ALL">All Risk Levels</option>
+              <option value="ALL">{t('All Risk Levels')}</option>
               <option value="Low">Low Risk (&gt;75%)</option>
               <option value="Moderate">Moderate Risk (&lt;75%)</option>
             </select>
@@ -187,13 +189,13 @@ export function TeacherDashboard() {
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50/80 text-slate-500 font-mono text-[11px] uppercase border-b border-slate-200">
               <tr>
-                <th className="py-3 px-4">Student</th>
-                <th className="py-3 px-4">Roll Number</th>
-                <th className="py-3 px-4">Overall Attendance</th>
-                <th className="py-3 px-4">Current GPA</th>
-                <th className="py-3 px-4">Linked Parent</th>
-                <th className="py-3 px-4">Language</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+                <th className="py-3 px-4">{t('Student')}</th>
+                <th className="py-3 px-4">{t('Roll Number')}</th>
+                <th className="py-3 px-4">{t('Overall Attendance')}</th>
+                <th className="py-3 px-4">{t('Current CGPA')}</th>
+                <th className="py-3 px-4">{t('Linked Parent')}</th>
+                <th className="py-3 px-4">{t('Language')}</th>
+                <th className="py-3 px-4 text-right">{t('Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

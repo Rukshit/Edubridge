@@ -36,20 +36,20 @@ export function Header({ setIsMobileOpen }) {
   // Derive human-readable page title and breadcrumbs
   const getBreadcrumbs = () => {
     const path = location.pathname;
-    if (path === '/app/student') return { title: 'Student Dashboard', section: 'Overview' };
-    if (path === '/app/teacher') return { title: 'Faculty & Advisor Portal', section: 'Overview' };
-    if (path === '/app/parent') return { title: 'Parent & Guardian Portal', section: 'Overview' };
-    if (path === '/app/admin') return { title: 'University Administration', section: 'Overview' };
-    if (path.startsWith('/app/communication')) return { title: 'Student Communication Room', section: 'Collaboration' };
-    if (path === '/app/attendance') return { title: 'Attendance Analytics & Leave', section: 'Records' };
-    if (path === '/app/academics') return { title: 'Academic Progress & Grades', section: 'Curriculum' };
-    if (path === '/app/assignments') return { title: 'Coursework & Assignments', section: 'Assessments' };
-    if (path === '/app/notices') return { title: 'University Notices & Circulars', section: 'Bulletins' };
-    if (path === '/app/meetings') return { title: 'Academic Conferences & Advising', section: 'Schedules' };
-    if (path === '/app/guide') return { title: 'Contextual Guide Center', section: 'Knowledge Base' };
-    if (path === '/app/calendar') return { title: 'Academic Calendar', section: 'Schedule' };
-    if (path === '/app/settings') return { title: 'Account Preferences', section: 'Profile' };
-    return { title: 'EduBridge Workspace', section: 'Portal' };
+    if (path === '/app/student') return { title: t('Student Dashboard'), section: t('Overview') };
+    if (path === '/app/teacher') return { title: t('Faculty & Advisor Portal'), section: t('Overview') };
+    if (path === '/app/parent') return { title: t('Parent & Guardian Portal'), section: t('Overview') };
+    if (path === '/app/admin') return { title: t('University Administration'), section: t('Overview') };
+    if (path.startsWith('/app/communication')) return { title: t('Student Communication Room'), section: t('Collaboration') };
+    if (path === '/app/attendance') return { title: t('Attendance Analytics & Leave'), section: t('Records') };
+    if (path === '/app/academics') return { title: t('Academic Progress & Grades'), section: t('Curriculum') };
+    if (path === '/app/assignments') return { title: t('Coursework & Assignments'), section: t('Assessments') };
+    if (path === '/app/notices') return { title: t('University Notices & Circulars'), section: t('Bulletins') };
+    if (path === '/app/meetings') return { title: t('Academic Conferences & Advising'), section: t('Schedules') };
+    if (path === '/app/guide') return { title: t('Contextual Guide Center'), section: t('Knowledge Base') };
+    if (path === '/app/calendar') return { title: t('Academic Calendar'), section: t('Schedule') };
+    if (path === '/app/settings') return { title: t('Account Preferences'), section: t('Profile') };
+    return { title: t('EduBridge Workspace'), section: t('Portal') };
   };
 
   const { title, section } = getBreadcrumbs();
@@ -241,7 +241,7 @@ export function Header({ setIsMobileOpen }) {
                     <p className="text-[11px] text-slate-500 font-mono truncate">{displayEmail}</p>
                     <div className="mt-2 flex items-center gap-1.5 text-[10px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Single Device Active ({deviceLabel})</span>
+                      <span>{t("Single Device Active")} ({deviceLabel})</span>
                     </div>
                   </div>
 

@@ -255,7 +255,7 @@ export function StudentDashboard() {
       onClick: () => navigate('/app/communication/std-101'),
     },
     {
-      label: 'Submit Coursework / Project',
+      label: `${t('Submit Coursework')} / Project`,
       description: 'Upload reports and code deliverables',
       icon: FileCheck2,
       onClick: () => navigate('/app/assignments'),
@@ -296,11 +296,11 @@ export function StudentDashboard() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs text-slate-300 font-mono">
             <div className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-              <span className="text-slate-400">Roll No:</span>
+              <span className="text-slate-400">{t('Roll Number')}:</span>
               <strong className="text-white font-bold">{studentRoll}</strong>
             </div>
             <div className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-              <span className="text-slate-400">Department:</span>
+              <span className="text-slate-400">{t('Department / Affiliation')}:</span>
               <strong className="text-white truncate">{department}</strong>
             </div>
             <div className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
@@ -382,9 +382,9 @@ export function StudentDashboard() {
 
       {/* 4. Two-Column Layout: Courses & Assignments (Left) vs Parent/Mentor & Circulars (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column (7 cols): Enrolled Courses & Pending Deadlines */}
+        {/* Left Column (7 cols): {t('Enrolled Courses')} & Pending Deadlines */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Active Enrolled Courses */}
+          {/* Active {t('Enrolled Courses')} */}
           <Card>
             <CardHeader className="border-b border-slate-100 pb-3">
               <CardTitle className="text-sm font-semibold flex items-center justify-between w-full">
@@ -595,7 +595,7 @@ export function StudentDashboard() {
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-600 space-y-1">
                 <div className="flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="font-semibold text-slate-700">Office Hours & Mentoring</span>
+                  <span className="font-semibold text-slate-700">{t('Office Hours & Mentoring')}</span>
                   <span>Mon - Fri â€¢ 3:00 - 5:00 PM</span>
                 </div>
                 <p className="text-[11px] text-slate-600">
@@ -668,14 +668,14 @@ export function StudentDashboard() {
       <Modal
         isOpen={!!submitModalAsg}
         onClose={() => setSubmitModalAsg(null)}
-        title={`Submit Coursework: ${submitModalAsg?.courseCode}`}
+        title={`{t('Submit Coursework')}: ${submitModalAsg?.courseCode}`}
         description={submitModalAsg?.title}
       >
         <form onSubmit={handleAssignmentSubmit} className="space-y-4 text-xs">
           {submissionSuccess ? (
             <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-2 text-emerald-800">
               <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-              <h4 className="font-bold text-sm">Assignment Submitted Successfully!</h4>
+              <h4 className="font-bold text-sm">{t('Assignment Submitted Successfully!')}</h4>
               <p className="text-[11px]">
                 Your coursework deliverable has been recorded in the academic database for evaluation.
               </p>

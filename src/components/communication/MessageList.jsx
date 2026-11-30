@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { Badge } from '../ui/Badge';
 import {
   Globe,
@@ -10,6 +11,8 @@ import {
 } from 'lucide-react';
 
 export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
+  const { t, currentLanguage } = useLanguage();
+  const targetLang = activeLanguageCode || currentLanguage?.code || 'en';
   // State to track which messages have translation toggled on/off
   // By default, if the message was sent in a different language than activeLanguageCode, show translation
   const [translatedState, setTranslatedState] = useState({});
@@ -36,12 +39,12 @@ export function MessageList({ messages = [], activeLanguageCode = 'en' }) {
         const showTranslation =
           translatedState[msg.id] !== undefined
             ? translatedState[msg.id]
-            : !isOriginalLanguage && msg.translations && msg.translations[activeLanguageCode];
+            : !isOriginalLanguage;
 
         const translatedText =
-          msg.translations && msg.translations[activeLanguageCode]
-            ? msg.translations[activeLanguageCode]
-            : msg.originalText;
+          msg.translations && msg.translations[targetLang]
+            ? msg.translations[targetLang]
+            : (t(msg.originalText) !== msg.originalText ? t(msg.originalText) : msg.originalText);
 
         const roleStyle =
           msg.senderRole === 'Teacher'
